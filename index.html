@@ -1,0 +1,1586 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Trigonometri Laboratuvarı · ATAL</title>
+<meta name="author" content="ATAL Matematik">
+<!-- Hazırlayan: ATAL Matematik Bölümü · Trigonometri Laboratuvarı (11. sınıf, TYMM 3. Tema) -->
+<style>
+:root{
+  --bg:#0f1226; --panel:#171b37; --panel2:#20254a; --line:#2e3566; --text:#e8eaff; --muted:#9aa0c8;
+  --sin:#ff5c7a; --cos:#4db8ff; --tan:#3ddc97; --cot:#ffb347; --f:#c77dff; --accent:#ffd93d;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:radial-gradient(circle at 15% 0%, #222864, var(--bg) 55%);color:var(--text);
+  font-family:"Segoe UI",system-ui,-apple-system,Roboto,sans-serif;min-height:100vh}
+header{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;padding:10px 16px;
+  border-bottom:1px solid var(--line);background:rgba(15,18,38,.85);position:sticky;top:0;z-index:5;backdrop-filter:blur(6px)}
+h1{font-size:20px;margin:0;letter-spacing:.3px}
+h1 span{color:var(--accent)}
+.tabs{display:flex;gap:6px;flex-wrap:wrap}
+.tab{background:var(--panel2);border:1px solid var(--line);color:var(--text);padding:8px 13px;border-radius:10px;cursor:pointer;font-weight:600;font-size:14px}
+.tab.active{background:var(--accent);color:#1a1a1a;border-color:var(--accent)}
+main{padding:14px;max-width:1600px;margin:0 auto}
+.view{display:none}.view.active{display:block}
+.grid{display:grid;grid-template-columns:minmax(300px,460px) 1fr;gap:14px;align-items:start}
+.grid2{display:grid;grid-template-columns:minmax(300px,430px) 1fr;gap:14px;align-items:start}
+@media(max-width:950px){.grid,.grid2{grid-template-columns:1fr}}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px;margin-bottom:14px}
+.lbl{font-weight:700;font-size:14px;color:var(--accent);margin-bottom:8px;text-transform:uppercase;letter-spacing:.6px}
+canvas{width:100%;display:block;border-radius:10px;background:#11142c}
+.controls{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px}
+.btn{background:var(--panel2);border:1px solid var(--line);color:var(--text);padding:8px 12px;border-radius:10px;cursor:pointer;font-size:14px;font-weight:600}
+.btn:hover{border-color:var(--accent)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.btn.primary{background:var(--accent);color:#1b1b1b;border-color:var(--accent)}
+.btn.purple{background:var(--f);color:#160a22;border-color:var(--f)}
+.row{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:8px;font-size:14px;color:var(--muted)}
+.row > span:first-child{min-width:34px}
+input[type=range]{flex:1;min-width:120px;accent-color:var(--accent)}
+.chk{display:inline-flex;align-items:center;gap:5px;padding:5px 9px;border-radius:8px;background:var(--panel2);border:1px solid var(--line);cursor:pointer;font-size:13px;color:var(--text);user-select:none}
+select{background:var(--panel2);color:var(--text);border:1px solid var(--line);border-radius:8px;padding:6px 8px;font-size:14px}
+.theta-box{display:flex;gap:12px;flex-wrap:wrap;align-items:baseline;font-size:15px;margin-top:10px}
+.big{font-size:28px;font-weight:800;color:var(--accent)}
+.pill{background:var(--panel2);border:1px solid var(--line);padding:3px 10px;border-radius:999px;font-size:13px;color:var(--text)}
+.graphs{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:12px}
+.gcard{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:10px}
+.ghead{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin-bottom:8px}
+.gname{font-weight:800;font-size:18px}
+.gval{font-family:Consolas,"Courier New",monospace;font-size:24px;font-weight:700}
+.gex{color:var(--muted);font-size:15px}
+.badge{padding:3px 9px;border-radius:999px;font-size:13px;font-weight:700;margin-left:auto}
+.b-inc{background:rgba(61,220,151,.18);color:#3ddc97}
+.b-dec{background:rgba(255,92,122,.18);color:#ff7d95}
+.b-ext{background:rgba(255,217,61,.18);color:#ffd93d}
+.b-und{background:rgba(160,160,190,.2);color:#c9cdf0}
+table.qt{width:100%;border-collapse:collapse;font-size:14px}
+.qt th,.qt td{border:1px solid var(--line);padding:6px 4px;text-align:center}
+.qt th{color:var(--muted);font-weight:600}
+.qt th.cur,.qt td.cur{background:rgba(255,217,61,.16)}
+.hint{color:var(--muted);font-size:12.5px;margin-top:8px;line-height:1.5}
+.exprrow{display:flex;gap:8px;align-items:center}
+.fx{font-weight:800;font-size:18px;color:var(--f);white-space:nowrap}
+#expr,#eqIn{flex:1;min-width:0;background:#0d1024;border:2px solid var(--f);color:var(--text);border-radius:10px;padding:9px 10px;font-size:18px;font-family:Consolas,monospace}
+.err{color:#ff7d95;font-size:13px;min-height:18px;margin-top:6px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}
+.chip{background:rgba(199,125,255,.14);border:1px solid rgba(199,125,255,.4);color:#e3c8ff;padding:4px 9px;border-radius:999px;font-size:13px;cursor:pointer;font-family:Consolas,monospace}
+.chip:hover{background:rgba(199,125,255,.3)}
+.srow{display:grid;grid-template-columns:28px 1fr 74px;gap:8px;align-items:center;margin-top:6px;font-size:15px}
+.srow b{color:var(--f)}
+.srow .v{font-family:Consolas,monospace;text-align:right;color:var(--text)}
+.an{display:grid;grid-template-columns:auto 1fr;gap:5px 12px;font-size:15px}
+.an div:nth-child(odd){color:var(--muted)}
+.an b{color:var(--accent)}
+.caption{margin-top:10px;padding:10px 12px;border-radius:10px;background:rgba(199,125,255,.12);border:1px solid rgba(199,125,255,.35);font-size:16px;min-height:44px;line-height:1.4}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:13px;color:var(--muted);margin-bottom:8px}
+.legend i{display:inline-block;width:22px;height:0;border-top:3px solid;vertical-align:middle;margin-right:5px}
+.subgrid{display:grid;grid-template-columns:minmax(220px,320px) 1fr;gap:14px}
+@media(max-width:700px){.subgrid{grid-template-columns:1fr}}
+.live{font-size:16px;line-height:1.75;font-family:Consolas,"Courier New",monospace}
+.live .k{color:var(--muted);font-family:"Segoe UI",system-ui,sans-serif;font-size:13px}
+.score{display:flex;gap:10px;flex-wrap:wrap}
+.score .s{flex:1;min-width:110px;background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:10px;text-align:center}
+.score .s div:first-child{color:var(--muted);font-size:12px;text-transform:uppercase;letter-spacing:.6px}
+.score .s div:last-child{font-size:24px;font-weight:800;color:var(--accent)}
+.qtext{font-size:22px;font-weight:700;margin:8px 0 14px;line-height:1.4}
+.qopts{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.qopt{background:var(--panel2);border:2px solid var(--line);color:var(--text);padding:14px 10px;border-radius:12px;font-size:19px;font-weight:700;cursor:pointer;transition:transform .1s}
+.qopt:hover{transform:translateY(-2px);border-color:var(--accent)}
+.qopt.ok{background:rgba(61,220,151,.2);border-color:#3ddc97}
+.qopt.no{background:rgba(255,92,122,.2);border-color:#ff5c7a}
+.qfb{margin-top:12px;font-size:16px;line-height:1.5;min-height:24px}
+.qformula{font-size:26px;font-weight:800;text-align:center;color:var(--f);padding:30px 8px;font-family:Consolas,monospace}
+@keyframes pop{0%{transform:scale(.6);opacity:0}60%{transform:scale(1.15);opacity:1}100%{transform:scale(1)}}
+.pop{display:inline-block;animation:pop .45s ease}
+.atal{background:linear-gradient(135deg,#ffd93d,#ff9f43);color:#1a1a1a;font-weight:900;letter-spacing:2px;padding:5px 11px;border-radius:9px;font-size:17px;box-shadow:0 0 0 2px rgba(255,217,61,.25)}
+footer{text-align:center;color:var(--muted);font-size:13px;padding:14px 10px 22px;border-top:1px solid var(--line);margin-top:6px}
+footer b{color:var(--accent);letter-spacing:1px}
+.idrow{font-size:14.5px;padding:8px 0;border-bottom:1px dashed var(--line);line-height:1.6}
+details{background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:8px 10px;margin-top:8px;font-size:14px;line-height:1.55}
+summary{cursor:pointer;font-weight:700}
+#cv-circle{cursor:grab}
+kbd{background:var(--panel2);border:1px solid var(--line);border-radius:5px;padding:0 5px;font-size:12px}
+</style>
+</head>
+<body>
+<header>
+  <div style="display:flex;align-items:center;gap:12px"><span class="atal">ATAL</span><h1>📐 Trigonometri <span>Laboratuvarı</span></h1></div>
+  <nav class="tabs">
+    <button class="tab active" data-tab="base">① Birim Çember · 4 Fonksiyon</button>
+    <button class="tab" data-tab="custom">② Kendi Fonksiyonum</button>
+    <button class="tab" data-tab="eq">③ Denklem Çöz</button>
+    <button class="tab" data-tab="quiz">④ Mini Oyun</button>
+    <button class="tab" id="btnFull" title="Tam ekran">⛶</button>
+  </nav>
+</header>
+
+<main>
+<!-- ================= TAB 1 ================= -->
+<section class="view active" id="view-base">
+  <div class="grid">
+    <div>
+      <div class="card">
+        <canvas id="cv-circle"></canvas>
+        <div class="theta-box">
+          <span class="big" id="thDeg">θ = 0°</span>
+          <span id="thRad"></span>
+          <span class="pill" id="thQuad"></span>
+          <span class="pill" id="thEsas" style="border-color:rgba(255,217,61,.5)"></span>
+        </div>
+        <div class="hint" style="margin-top:6px">👆 <b>P noktasını çember üzerinde sürükle.</b> Tam tur atarsan açı 360°'yi geçer; saat yönünde çevirirsen açı negatif olur. Grafikteki nokta da seninle birlikte ilerler.</div>
+        <div class="controls">
+          <button class="btn primary" id="bPlay">▶ Oynat</button>
+          <button class="btn" id="bReset">⏮ Sıfırla</button>
+          <button class="btn" id="bMinus">−15°</button>
+          <button class="btn" id="bPlus">+15°</button>
+          <button class="btn" id="bClear">🧽 İzi temizle</button>
+        </div>
+        <div class="row"><span>Açı</span><input type="range" id="rAngle" min="-360" max="720" step="0.5" value="0"></div>
+        <div class="row"><span>Hız</span><input type="range" id="rSpeed" min="5" max="120" step="5" value="30"><span id="speedLbl">30°/sn</span></div>
+        <div class="row"><span>Aralık</span><select id="selRange"></select>
+          <label class="chk"><input type="checkbox" id="cDegAx">x ekseni derece</label></div>
+        <div class="row">
+          <label class="chk"><input type="checkbox" class="fnchk" data-fn="sin" checked><b style="color:var(--sin)">sin</b></label>
+          <label class="chk"><input type="checkbox" class="fnchk" data-fn="cos" checked><b style="color:var(--cos)">cos</b></label>
+          <label class="chk"><input type="checkbox" class="fnchk" data-fn="tan" checked><b style="color:var(--tan)">tan</b></label>
+          <label class="chk"><input type="checkbox" class="fnchk" data-fn="cot" checked><b style="color:var(--cot)">cot</b></label>
+          <button class="btn" id="bOnly" style="padding:5px 10px;font-size:13px">Tek tek göster ⟳</button>
+        </div>
+        <div class="row">
+          <label class="chk"><input type="checkbox" id="cPer" checked>🔁 Periyodu göster (kesikli çizgi)</label>
+          <label class="chk"><input type="checkbox" id="cEcho">θ + k·T noktaları</label>
+        </div>
+        <div class="row">
+          <label class="chk"><input type="checkbox" id="cGhost" checked>Soluk tam grafik</label>
+          <label class="chk"><input type="checkbox" id="cSnap" checked>Özel açılara yapış</label>
+          <label class="chk"><input type="checkbox" id="cShade">Artan/azalan boya</label>
+          <label class="chk"><input type="checkbox" id="cStop">Özel açılarda dur</label>
+        </div>
+        <div class="hint">💡 <b>Tahmin modu:</b> “Soluk tam grafik”i kapat; öğrenciler grafiğin şeklini önce tahmin etsin, sonra P'yi sürükleyerek grafiği kendileri çizsin.</div>
+      </div>
+      <div class="card">
+        <div class="lbl">Periyot neden böyle?</div>
+        <div id="perInfo"></div>
+      </div>
+      <div class="card">
+        <div class="lbl">Bölgelere göre işaret ve değişim</div>
+        <table class="qt" id="qtable"></table>
+        <div class="hint">↗ artan · ↘ azalan · Sarı sütun: θ'nın şu an bulunduğu bölge.<br>
+          Grafiklerde <span style="color:#3ddc97">yeşil zemin</span> artan, <span style="color:#ff7d95">kırmızı zemin</span> azalan aralıkları gösterir.<br>
+          Kısayollar: <kbd>Boşluk</kbd> oynat/durdur · <kbd>←</kbd><kbd>→</kbd> 1° · <kbd>Shift</kbd>+ok 15°</div>
+      </div>
+      <div class="card">
+        <div class="lbl">Sınıfta sorulabilecekler</div>
+        <details><summary>sin 750° kaçtır?</summary>750° = 30° + 2·360° (esas ölçü 30°). P iki tam tur atıp 30°'ye gelir → sin 750° = sin 30° = 1/2. P'yi sürükleyerek doğrula.</details>
+        <details><summary>tan 225° kaçtır?</summary>225° = 45° + 180°. tan'ın periyodu π (180°) → tan 225° = tan 45° = 1. “θ + k·T noktaları” ile grafikte gör.</details>
+        <details><summary>cos(−60°) ile cos 60° neden eşit?</summary>−60°'de P saat yönünde döner; x koordinatı değişmez → cos(−60°) = cos 60° = 1/2. cos çift fonksiyondur, grafiği y eksenine göre simetriktir.</details>
+        <details><summary>sin x = 1/2 denkleminin kaç çözümü var?</summary>Sonsuz! Her periyotta 2 çözüm: x = 30° + k·360° ve x = 150° + k·360°. Geniş aralıkta yatay doğrunun grafiği kaç kez kestiğini say.</details>
+        <details><summary>Hangi grafiklerde kopukluk (asimptot) var, neden?</summary>tan'da 90° + k·180°'de (cos = 0), cot'ta k·180°'de (sin = 0). P'yi 90°'ye getir: OP doğrusu tanjant eksenine paralel olur, kesişim yoktur.</details>
+      </div>
+    </div>
+    <div class="graphs" id="graphs"></div>
+  </div>
+</section>
+
+<!-- ================= TAB 2 ================= -->
+<section class="view" id="view-custom">
+  <div class="grid2">
+    <div>
+      <div class="card">
+        <div class="lbl">Fonksiyonunu yaz</div>
+        <div class="exprrow"><span class="fx">f(x) =</span><input id="expr" value="2+3sin2x" autocomplete="off" spellcheck="false"><button class="btn purple" id="btnDraw">Çiz</button></div>
+        <div id="exprErr" class="err"></div>
+        <div class="chips" id="chips"></div>
+        <div class="hint">Yazım örnekleri: <b>2+3sin2x</b>, <b>cos(x-π/3)</b>, <b>-2sin(x/2)+1</b>, <b>tan2x</b>. π yerine <b>pi</b> yazabilirsin; ondalık için 0,5 ya da 0.5 olur.</div>
+      </div>
+      <div class="card">
+        <div class="lbl">Kaydırıcılarla dene</div>
+        <div style="font-size:16px;margin-bottom:6px">f(x) = <b style="color:var(--f)">k</b>·<select id="selFn"><option>sin</option><option>cos</option><option>tan</option><option>cot</option></select>(<b style="color:var(--f)">m</b>·x + <b style="color:var(--f)">r</b>) + <b style="color:var(--f)">s</b></div>
+        <div class="srow"><b>k</b><input type="range" id="sb" min="-5" max="5" step="0.5" value="3"><span class="v" id="vb">3</span></div>
+        <div class="srow"><b>m</b><input type="range" id="sc" min="0.25" max="4" step="0.25" value="2"><span class="v" id="vc">2</span></div>
+        <div class="srow"><b>r</b><input type="range" id="sd" min="-24" max="24" step="1" value="0"><span class="v" id="vd">0</span></div>
+        <div class="srow"><b>s</b><input type="range" id="sa" min="-5" max="5" step="0.5" value="2"><span class="v" id="va">2</span></div>
+        <div class="hint">k: genlik / düşey uzama (k &lt; 0 ise x eksenine göre yansıma) · m: periyodu belirler (T = 2π/|m|; tan-cot için π/|m|) · r: yatay öteleme (−r/m kadar) · s: düşey öteleme</div>
+      </div>
+      <div class="card">
+        <div class="lbl">Çözümleme</div>
+        <div id="analysis"></div>
+      </div>
+    </div>
+    <div>
+      <div class="card">
+        <div class="legend">
+          <span><i style="border-color:#8f96c8;border-top-style:dashed"></i>Temel fonksiyon</span>
+          <span><i style="border-color:var(--f)"></i>f(x)</span>
+          <span><i style="border-color:rgba(199,125,255,.45);border-top-width:8px"></i>Bir periyotluk bölge</span>
+          <span><i style="border-color:#ffb347;border-top-style:dashed"></i>f(−x)</span>
+          <span><b style="color:#ffd93d">▲</b> maks · <b style="color:#4db8ff">▼</b> min · ● sıfır</span>
+        </div>
+        <canvas id="cv-cg"></canvas>
+        <div class="caption" id="caption">🎬 “Dönüşümü Canlandır”a bas: grafik temel hâlden senin fonksiyonuna adım adım dönüşsün.</div>
+        <div class="controls">
+          <button class="btn primary" id="cPlay">▶ x'i Hareket Ettir</button>
+          <button class="btn purple" id="cAnim">🎬 Dönüşümü Canlandır</button>
+          <select id="cRange">
+            <option value="0">x: 0 → 2π</option>
+            <option value="1">x: −2π → 2π</option>
+            <option value="2">x: 0 → 4π</option>
+            <option value="3">x: −π → π</option>
+          </select>
+        </div>
+        <div class="row"><span>x</span><input type="range" id="cX" min="0" max="6.2832" step="0.001" value="0"></div>
+        <div class="row"><span>Hız</span><input type="range" id="cSpeed" min="5" max="120" step="5" value="30"><span id="cSpeedLbl">30°/sn</span></div>
+        <div class="row">
+          <label class="chk"><input type="checkbox" id="cBase" checked>Temel grafiği göster</label>
+          <label class="chk"><input type="checkbox" id="cBand" checked>Periyot bandı</label>
+          <label class="chk"><input type="checkbox" id="cShade2" checked>Artan/azalan boya</label>
+          <label class="chk"><input type="checkbox" id="cPts" checked>Sıfır &amp; tepe noktaları</label>
+          <label class="chk"><input type="checkbox" id="cPar">Tek/çift testi: f(−x)</label>
+          <label class="chk"><input type="checkbox" id="cHL">Yatay doğru testi</label>
+        </div>
+        <div class="row" id="hlRow" style="display:none"><span>y =</span><input type="range" id="cHy" min="-5" max="5" step="0.25" value="1"><span id="cHyLbl">1</span></div>
+        <div class="caption" id="testInfo" style="display:none;background:rgba(255,179,71,.1);border-color:rgba(255,179,71,.4)"></div>
+      </div>
+      <div class="subgrid">
+        <div class="card"><canvas id="cv-cc"></canvas><div class="hint" id="circleNote"></div></div>
+        <div class="card"><div class="lbl">Anlık değerler</div><div class="live" id="live"></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= DENKLEM ================= -->
+<section class="view" id="view-eq">
+  <div class="grid2">
+    <div>
+      <div class="card">
+        <div class="lbl">Denklemi yaz</div>
+        <div class="exprrow"><input id="eqIn" value="sin(x − π/6) = cos x" autocomplete="off" spellcheck="false"><button class="btn purple" id="eqGo">Çöz</button></div>
+        <div id="eqErr" class="err"></div>
+        <div class="row"><span>Aralık</span><select id="eqRange"></select></div>
+        <div class="chips" id="eqChips" style="margin-top:10px"></div>
+        <div class="hint">“=” işaretinin iki yanına birer ifade yaz; tek taraf yazarsan “= 0” kabul edilir. Karekök için <b>√3</b> ya da <b>sqrt(3)</b>. Program kapsamı gereği trigonometrik fonksiyonların yalnızca birinci kuvvetleri kullanılır.</div>
+      </div>
+      <div class="card"><div class="lbl">Çözüm kümesi</div><div id="eqSol"></div></div>
+      <div class="card"><div class="lbl">Çözüm stratejisi</div><div id="eqStrat"></div></div>
+    </div>
+    <div>
+      <div class="card">
+        <div class="legend">
+          <span><i style="border-color:var(--f)"></i>Sol taraf</span>
+          <span><i style="border-color:#ffb347"></i>Sağ taraf</span>
+          <span style="color:#ffd93d">● Kesişim = çözüm</span>
+        </div>
+        <canvas id="cv-eg"></canvas>
+        <div class="controls"><button class="btn primary" id="eqScan">🔍 Grafikte Tara</button></div>
+        <div class="caption" id="eqCap"></div>
+      </div>
+      <div class="subgrid" id="eqSub">
+        <div class="card" id="eqCircCard"><canvas id="cv-ec"></canvas><div class="hint" id="eqCircNote"></div></div>
+        <div class="card"><div class="lbl">Doğrulama</div><div class="live" id="eqVerify"></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= TAB 3 ================= -->
+<section class="view" id="view-quiz">
+  <div class="card score">
+    <div class="s"><div>Puan</div><div id="qScore">0</div></div>
+    <div class="s"><div>Seri</div><div id="qStreak">0</div></div>
+    <div class="s"><div>En iyi seri</div><div id="qBest">0</div></div>
+    <div class="s"><div>Unvan</div><div id="qTitle" style="font-size:18px">Çırak</div></div>
+  </div>
+  <div class="grid">
+    <div class="card">
+      <canvas id="cv-qc"></canvas>
+      <div id="qformulaBox" style="display:none">
+        <div class="qformula" id="qformula"></div>
+        <canvas id="cv-qg"></canvas>
+      </div>
+    </div>
+    <div class="card">
+      <div class="lbl" id="qNum">Soru 1</div>
+      <div class="qtext" id="qText"></div>
+      <div class="qopts" id="qOpts"></div>
+      <div class="qfb" id="qFb"></div>
+      <div class="controls">
+        <button class="btn primary" id="qNext">Sonraki soru ➜</button>
+        <button class="btn" id="qShow" style="display:none">🔍 İncele</button>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+<footer>Hazırlayan: <b>ATAL</b> Matematik · 11. Sınıf Trigonometri (TYMM 3. Tema: MAT.11.3.1 – MAT.11.3.2)</footer>
+
+<script>
+/* ============ TEMEL ARAÇLAR ============ */
+const PI = Math.PI, TAU = 2 * PI;
+const COL = { sin:'#ff5c7a', cos:'#4db8ff', tan:'#3ddc97', cot:'#ffb347', f:'#c77dff' };
+const FNS = ['sin','cos','tan','cot'];
+const TRIG = FNS;
+const ROMAN = ['I','II','III','IV'];
+const $ = id => document.getElementById(id);
+
+function trig(name, u){
+  const s = Math.sin(u), c = Math.cos(u);
+  if (name === 'sin') return s;
+  if (name === 'cos') return c;
+  if (name === 'tan') return Math.abs(c) < 1e-9 ? NaN : s / c;
+  if (name === 'cot') return Math.abs(s) < 1e-9 ? NaN : c / s;
+  return NaN;
+}
+function trend(name, u){
+  if (name === 'tan') return isFinite(trig('tan', u)) ? 'inc' : 'und';
+  if (name === 'cot') return isFinite(trig('cot', u)) ? 'dec' : 'und';
+  const d = name === 'sin' ? Math.cos(u) : -Math.sin(u);
+  if (Math.abs(d) < 1e-7) return trig(name, u) > 0 ? 'max' : 'min';
+  return d > 0 ? 'inc' : 'dec';
+}
+function gcd(a,b){ a=Math.abs(a); b=Math.abs(b); while(b){ [a,b]=[b,a%b]; } return a||1; }
+function fracStr(p,q,sym){
+  const g=gcd(p,q); p/=g; q/=g;
+  if (p===0) return '0';
+  const sg = p<0 ? '−' : '', ap = Math.abs(p);
+  let s = sym ? (ap===1 ? '' : ap) + sym : String(ap);
+  if (q!==1) s += '/' + q;
+  return sg + s;
+}
+function asFrac(v, sym, maxQ=12){
+  if (!isFinite(v)) return null;
+  for (let q=1; q<=maxQ; q++){ const p=Math.round(v*q); if (Math.abs(v*q-p)<1e-7) return fracStr(p,q,sym); }
+  return null;
+}
+function num(v, d=4){
+  if (v===null || v===undefined || !isFinite(v)) return 'tanımsız';
+  if (Math.abs(v) < 0.5*Math.pow(10,-d)) v = 0;
+  return v.toFixed(d).replace('.',',').replace('-','−');
+}
+function numShort(v){ const r=Math.round(v*1000)/1000; return String(r).replace('.',',').replace('-','−'); }
+function nice(v){ if (!isFinite(v)) return 'tanımsız'; return asFrac(v,'') || num(v,3); }
+function piStr(rad){ return asFrac(rad/PI,'π') || num(rad,3); }
+function degStr(d){ return (Math.abs(d-Math.round(d))<1e-6 ? String(Math.round(d)) : num(d,1)).replace('-','−') + '°'; }
+function normDeg(d){ return ((d%360)+360)%360; }
+function quadrant(deg){
+  deg = normDeg(deg);
+  if (Math.abs(deg%90) < 1e-6 || Math.abs(deg%90-90) < 1e-6) return 0;
+  return Math.floor(deg/90)+1;
+}
+function exactVals(deg){
+  if (Math.abs(deg-Math.round(deg))>1e-6) return null;
+  deg = normDeg(Math.round(deg));
+  if (deg%30!==0 && deg%45!==0) return null;
+  let r = deg%180; if (r>90) r = 180-r;
+  const SV={0:'0',30:'1/2',45:'√2/2',60:'√3/2',90:'1'};
+  const TV={0:'0',30:'√3/3',45:'1',60:'√3',90:null};
+  const u = deg*PI/180;
+  const sg = v => Math.abs(v)<1e-9 ? '' : (v<0 ? '−' : '');
+  return {
+    sin: sg(Math.sin(u)) + SV[r],
+    cos: sg(Math.cos(u)) + SV[90-r],
+    tan: TV[r]===null ? 'tanımsız' : sg(Math.sin(u)/Math.cos(u)) + TV[r],
+    cot: TV[90-r]===null ? 'tanımsız' : sg(Math.cos(u)/Math.sin(u)) + TV[90-r]
+  };
+}
+function trendLabel(t){
+  switch(t){
+    case 'inc': return ['↗ artan','b-inc'];
+    case 'dec': return ['↘ azalan','b-dec'];
+    case 'max': return ['⛰ en büyük değer','b-ext'];
+    case 'min': return ['⤓ en küçük değer','b-ext'];
+    case 'const': return ['sabit','b-ext'];
+    default: return ['✖ tanımsız','b-und'];
+  }
+}
+function niceStep(raw){
+  const p = Math.pow(10, Math.floor(Math.log10(raw))); const m = raw/p;
+  return (m<1.5?1:m<3.5?2:m<7.5?5:10)*p;
+}
+
+/* ============ PARSER START ============ */
+function normFn(w){
+  if (w==='tg') return 'tan';
+  if (w==='cotg'||w==='ctg'||w==='cotan') return 'cot';
+  return w;
+}
+function tokenize(s){
+  s = s.replace(/\s+/g,'').replace(/[·×]/g,'*').replace(/[−–]/g,'-').replace(/÷/g,'/');
+  s = s.replace(/^([a-zA-Z]\(x\)|y)=/,'');
+  const toks=[]; let i=0;
+  const isL = ch => /[a-zA-ZçğıöşüÇĞİÖŞÜ]/.test(ch);
+  while (i<s.length){
+    const ch=s[i];
+    if (/[0-9.,]/.test(ch)){
+      let j=i; while(j<s.length && /[0-9.,]/.test(s[j])) j++;
+      const t=s.slice(i,j).replace(',','.'); const v=parseFloat(t);
+      if (isNaN(v) || /[.,].*[.,]/.test(s.slice(i,j))) throw Error('Sayı okunamadı: '+s.slice(i,j));
+      toks.push({t:'num',v}); i=j; continue;
+    }
+    if (ch==='π'){ toks.push({t:'num',v:PI}); i++; continue; }
+    if (ch==='√'){ toks.push({t:'fn',v:'sqrt'}); i++; continue; }
+    if (isL(ch)){
+      let j=i; while(j<s.length && isL(s[j])) j++;
+      const word=s.slice(i,j).toLowerCase(); let k=0;
+      while(k<word.length){
+        const m = word.slice(k).match(/^(cotan|cotg|cot|ctg|tan|tg|sin|cos|sqrt|abs|pi|x)/);
+        if (!m) throw Error('Tanınmayan ifade: "'+word.slice(k)+'"');
+        const w=m[1];
+        if (w==='pi') toks.push({t:'num',v:PI});
+        else if (w==='x') toks.push({t:'x'});
+        else toks.push({t:'fn',v:normFn(w)});
+        k+=w.length;
+      }
+      i=j; continue;
+    }
+    if ('+-*/^()'.includes(ch)){ toks.push({t:ch}); i++; continue; }
+    if (ch==='['||ch==='{'){ toks.push({t:'('}); i++; continue; }
+    if (ch===']'||ch==='}'){ toks.push({t:')'}); i++; continue; }
+    throw Error('Geçersiz karakter: '+ch);
+  }
+  if (!toks.length) throw Error('Bir fonksiyon yaz.');
+  return toks;
+}
+function parse(str){
+  const toks=tokenize(str); let i=0;
+  const peek=()=>toks[i], next=()=>toks[i++];
+  const startsFactor=t=>t&&(t.t==='num'||t.t==='x'||t.t==='fn'||t.t==='(');
+  function expect(t){ if(!peek()||peek().t!==t) throw Error('"'+t+'" eksik görünüyor.'); i++; }
+  function expr(){ let n=term(); while(peek()&&(peek().t==='+'||peek().t==='-')){ const op=next().t; n={k:'bin',op,l:n,r:term()}; } return n; }
+  function term(){
+    let n=unary();
+    for(;;){
+      const t=peek();
+      if (t&&(t.t==='*'||t.t==='/')){ next(); n={k:'bin',op:t.t,l:n,r:unary()}; }
+      else if (startsFactor(t)){ n={k:'bin',op:'*',l:n,r:power()}; }
+      else break;
+    }
+    return n;
+  }
+  function unary(){ const t=peek(); if(t&&t.t==='-'){ next(); return {k:'neg',e:unary()}; } if(t&&t.t==='+'){ next(); return unary(); } return power(); }
+  function power(){ let b=atom(); if(peek()&&peek().t==='^'){ next(); b={k:'bin',op:'^',l:b,r:unary()}; } return b; }
+  function atom(){
+    const t=next(); if(!t) throw Error('İfade yarım kalmış.');
+    if (t.t==='num') return {k:'num',v:t.v};
+    if (t.t==='x') return {k:'x'};
+    if (t.t==='('){ const n=expr(); expect(')'); return n; }
+    if (t.t==='fn'){
+      let pw=null;
+      if (peek()&&peek().t==='^'){ next(); const e=next(); if(!e||e.t!=='num') throw Error('Üs bir sayı olmalı.'); pw={k:'num',v:e.v}; }
+      let a;
+      if (peek()&&peek().t==='('){ next(); a=expr(); expect(')'); } else a=(t.v==='sqrt')?implicitFactor():implicitArg();
+      let n={k:'fn',f:t.v,a};
+      if (peek()&&peek().t==='^'&&!pw){ next(); n={k:'bin',op:'^',l:n,r:unary()}; }
+      if (pw) n={k:'bin',op:'^',l:n,r:pw};
+      return n;
+    }
+    throw Error('Beklenmeyen işaret: '+t.t);
+  }
+  function implicitFactor(){
+    const t=next(); if(!t) throw Error('Fonksiyonun içi boş.');
+    if (t.t==='num') return {k:'num',v:t.v};
+    if (t.t==='x') return {k:'x'};
+    if (t.t==='('){ const n=expr(); expect(')'); return n; }
+    throw Error('Fonksiyonun içi anlaşılamadı.');
+  }
+  function implicitArg(){
+    let neg=false; if(peek()&&peek().t==='-'){ next(); neg=true; }
+    let n=implicitFactor();
+    for(;;){
+      const t=peek(); if(!t) break;
+      const nx=toks[i+1];
+      if (t.t==='num'||t.t==='x'||t.t==='(') n={k:'bin',op:'*',l:n,r:implicitFactor()};
+      else if ((t.t==='/'||t.t==='*') && nx && (nx.t==='num'||nx.t==='x'||nx.t==='(')){ next(); n={k:'bin',op:t.t,l:n,r:implicitFactor()}; }
+      else break;
+    }
+    return neg?{k:'neg',e:n}:n;
+  }
+  const r=expr();
+  if (i<toks.length) throw Error('Fazladan ifade var (parantezleri kontrol et).');
+  return r;
+}
+function ev(n,x,ov){
+  switch(n.k){
+    case 'num': return n.v;
+    case 'x': return x;
+    case 'neg': return -ev(n.e,x,ov);
+    case 'bin': { const a=ev(n.l,x,ov), b=ev(n.r,x,ov);
+      switch(n.op){ case '+':return a+b; case '-':return a-b; case '*':return a*b; case '/':return a/b; case '^':return Math.pow(a,b);} }
+    case 'fn': {
+      if (ov && ov.node===n) return ov.val;
+      const u=ev(n.a,x,ov);
+      if (TRIG.includes(n.f)) return trig(n.f,u);
+      if (n.f==='sqrt') return Math.sqrt(u);
+      if (n.f==='abs') return Math.abs(u);
+    }
+  }
+  return NaN;
+}
+/* f(x) = a + b·trig(cx + d) biçiminde mi? */
+function detect(ast){
+  const tr=[];
+  (function walk(n){ if(!n) return;
+    if(n.k==='fn'){ if(TRIG.includes(n.f)) tr.push(n); walk(n.a); }
+    else if(n.k==='bin'){ walk(n.l); walk(n.r); } else if(n.k==='neg') walk(n.e); })(ast);
+  if (tr.length!==1) return null;
+  const T=tr[0], g=x=>ev(T.a,x);
+  const d=g(0), c=g(1)-d;
+  if (!isFinite(c)||!isFinite(d)||Math.abs(c)<1e-12) return null;
+  for (const t of [2,-1.7,3.3]) if (!(Math.abs(g(t)-(d+c*t)) < 1e-9*(1+Math.abs(c)+Math.abs(d)))) return null;
+  const F=(x,t)=>ev(ast,x,{node:T,val:t});
+  const a=F(0,0), b=F(0,1)-a;
+  if (!isFinite(a)||!isFinite(b)||Math.abs(b)<1e-12) return null;
+  for (const [x,t] of [[1.3,0],[2.1,1],[0.7,2],[-1.1,-1.5]]){
+    const v=F(x,t); if (!(Math.abs(v-(a+b*t)) < 1e-9*(1+Math.abs(a)+Math.abs(b)))) return null;
+  }
+  let name=T.f, B=b, C=c, D=d, note='';
+  if (C<0){ C=-C; D=-D; if (name!=='cos'){ B=-B; note=`m negatif olduğu için ${name}(−u) = −${name} u kullanılarak düzenlendi.`; } else note='m negatif olduğu için cos(−u) = cos u kullanılarak düzenlendi.'; }
+  return {name,a,b:B,c:C,d:D,note};
+}
+/* ============ PARSER END ============ */
+
+function buildExpr(name,a,b,c,d){
+  let inner;
+  const cs = asFrac(c,'',12);
+  if (Math.abs(c-1)<1e-9) inner='x';
+  else if (cs && cs.includes('/')){ const [p,q]=cs.split('/'); inner=(p==='1'?'':p)+'x/'+q; }
+  else inner=(cs||numShort(c))+'x';
+  if (Math.abs(d)>1e-9) inner += (d>0?' + ':' − ')+piStr(Math.abs(d));
+  const arg = inner==='x' ? ' x' : '('+inner+')';
+  const bAbs=Math.abs(b);
+  const bpart=(Math.abs(bAbs-1)<1e-9?'':numShort(bAbs)) + name + arg;
+  let out=(b<0?'−':'')+bpart;
+  if (Math.abs(a)>1e-9) out+=(a>0?' + ':' − ')+numShort(Math.abs(a));
+  return out;
+}
+
+/* ============ TUVAL (CANVAS) ============ */
+function makeCv(id, aspect, maxH){
+  const el=$(id); const o={el,ctx:el.getContext('2d'),w:0,h:0,aspect,maxH:maxH||99999};
+  new ResizeObserver(()=>sizeCv(o)).observe(el); sizeCv(o); return o;
+}
+function sizeCv(o){
+  const w=o.el.clientWidth; if(!w) return;
+  const h=Math.round(Math.min(w*o.aspect,o.maxH));
+  if (w===o.w && h===o.h) return;
+  o.el.style.height=h+'px';
+  const dpr=window.devicePixelRatio||1;
+  o.el.width=Math.round(w*dpr); o.el.height=Math.round(h*dpr);
+  o.ctx.setTransform(dpr,0,0,dpr,0,0); o.w=w; o.h=h;
+}
+function seg(ctx,x1,y1,x2,y2,color,w,dash){
+  ctx.save(); ctx.strokeStyle=color; ctx.lineWidth=w; ctx.lineCap='round'; ctx.setLineDash(dash||[]);
+  ctx.beginPath(); ctx.moveTo(x1,y1); ctx.lineTo(x2,y2); ctx.stroke(); ctx.restore();
+}
+function dot(ctx,x,y,r,color,stroke){
+  ctx.beginPath(); ctx.arc(x,y,r,0,TAU); ctx.fillStyle=color; ctx.fill();
+  if(stroke){ ctx.strokeStyle=stroke; ctx.lineWidth=2; ctx.stroke(); }
+}
+function txt(ctx,s,x,y,color,font,align){
+  ctx.fillStyle=color; ctx.font=font||'600 12px system-ui,sans-serif'; ctx.textAlign=align||'left'; ctx.textBaseline='middle'; ctx.fillText(s,x,y);
+}
+
+/* Birim çember */
+function drawCircle(o,u,show,lbl,opt){
+  const {ctx,w,h}=o; if(!w) return;
+  ctx.clearRect(0,0,w,h);
+  const cx=w/2, cy=h/2, R=Math.min(w,h)/5.4;
+  const X=x=>cx+x*R, Y=y=>cy-y*R;
+  const deg=normDeg(u*180/PI), uN=deg*PI/180, q=quadrant(deg);
+  if (q){ ctx.fillStyle='rgba(255,217,61,0.07)'; ctx.fillRect(q===1||q===4?cx:0, q<=2?0:cy, w/2, h/2); }
+  for (let k=-3;k<=3;k++){ seg(ctx,X(k),0,X(k),h,'rgba(255,255,255,0.045)',1); seg(ctx,0,Y(k),w,Y(k),'rgba(255,255,255,0.045)',1); }
+  seg(ctx,0,cy,w,cy,'#5a628f',1.5); seg(ctx,cx,0,cx,h,'#5a628f',1.5);
+  txt(ctx,'1',X(1)+4,cy+12,'#9aa0c8'); txt(ctx,'−1',X(-1)-18,cy+12,'#9aa0c8');
+  txt(ctx,'1',cx+6,Y(1)-9,'#9aa0c8'); txt(ctx,'−1',cx+6,Y(-1)+10,'#9aa0c8');
+  const qf='800 18px system-ui,sans-serif';
+  [['I',2.1,2.1],['II',-2.1,2.1],['III',-2.1,-2.1],['IV',2.1,-2.1]].forEach((r,i)=>txt(ctx,r[0],X(r[1]),Y(r[2]),q===i+1?'#ffd93d':'rgba(255,255,255,.2)',qf,'center'));
+  ctx.beginPath(); ctx.arc(cx,cy,R,0,TAU); ctx.strokeStyle='#cfd3ff'; ctx.lineWidth=2; ctx.stroke();
+  if (show.tan){ seg(ctx,X(1),0,X(1),h,'rgba(61,220,151,.4)',1.5,[5,5]); txt(ctx,'tanjant ekseni',X(1)+5,12,'rgba(61,220,151,.8)','600 11px system-ui'); }
+  if (show.cot){ seg(ctx,0,Y(1),w,Y(1),'rgba(255,179,71,.4)',1.5,[5,5]); txt(ctx,'kotanjant ekseni',w-6,Y(1)-9,'rgba(255,179,71,.85)','600 11px system-ui','right'); }
+  const c=Math.cos(uN), s=Math.sin(uN);
+  if (show.tan||show.cot) seg(ctx,X(-5*c),Y(-5*s),X(5*c),Y(5*s),'rgba(255,255,255,.22)',1.2,[4,4]);
+  // açı yayı
+  if (!(opt&&opt.noArc)){
+    if (uN>1e-9){
+      ctx.beginPath(); ctx.moveTo(cx,cy); ctx.arc(cx,cy,R*0.3,0,-uN,true); ctx.closePath();
+      ctx.fillStyle='rgba(255,217,61,.18)'; ctx.fill();
+      ctx.beginPath(); ctx.arc(cx,cy,R*0.3,0,-uN,true); ctx.strokeStyle='#ffd93d'; ctx.lineWidth=2; ctx.stroke();
+    }
+    const mid=uN/2; txt(ctx,lbl,cx+Math.cos(mid)*R*0.46,cy-Math.sin(mid)*R*0.46,'#ffd93d','800 15px system-ui','center');
+  }
+  if (show.cos){
+    seg(ctx,X(0),Y(0),X(c),Y(0),COL.cos,6);
+    txt(ctx,'cos = '+num(c,2),X(c/2),cy+(s>=0?16:-16),COL.cos,'700 12px system-ui','center');
+  }
+  if (show.sin){
+    seg(ctx,X(0),Y(0),X(0),Y(s),'rgba(255,92,122,.45)',4);
+    seg(ctx,X(c),Y(0),X(c),Y(s),COL.sin,6);
+    txt(ctx,'sin = '+num(s,2),X(c)+(c>=0?8:-8),Y(s/2),COL.sin,'700 12px system-ui',c>=0?'left':'right');
+  }
+  if (show.tan){
+    const t=trig('tan',uN), L=(h/2)/R-0.12;
+    if (isFinite(t)){
+      const tt=Math.max(-L,Math.min(L,t));
+      seg(ctx,X(1),Y(0),X(1),Y(tt),COL.tan,6);
+      if (Math.abs(t)<=L) dot(ctx,X(1),Y(t),5,COL.tan);
+      txt(ctx,'tan = '+num(t,2),X(1)+9,Y(tt)+(tt>=0?10:-10),COL.tan,'700 12px system-ui');
+    } else txt(ctx,'tan tanımsız (paralel)',X(1)+8,Y(0)-12,COL.tan,'700 12px system-ui');
+  }
+  if (show.cot){
+    const k=trig('cot',uN), L=(w/2)/R-0.12;
+    if (isFinite(k)){
+      const kk=Math.max(-L,Math.min(L,k));
+      seg(ctx,X(0),Y(1),X(kk),Y(1),COL.cot,6);
+      if (Math.abs(k)<=L) dot(ctx,X(k),Y(1),5,COL.cot);
+      txt(ctx,'cot = '+num(k,2),X(kk),Y(1)-28,COL.cot,'700 12px system-ui','center');
+    } else txt(ctx,'cot tanımsız (paralel)',cx+8,Y(1)-26,COL.cot,'700 12px system-ui');
+  }
+  txt(ctx,'ATAL',w-10,h-12,'rgba(255,217,61,.35)','900 12px system-ui','right');
+  seg(ctx,X(0),Y(0),X(c),Y(s),'#ffffff',2.5);
+  dot(ctx,X(c),Y(s),7,'#ffd93d','#1a1a1a');
+  txt(ctx,'P',X(c*1.15),Y(s*1.15),'#fff','800 14px system-ui','center');
+}
+
+/* Genel grafik çizici */
+function drawPlot(o,cfg){
+  const {ctx,w,h}=o; if(!w) return;
+  ctx.clearRect(0,0,w,h);
+  const pad={l:42,r:12,t:12,b:24};
+  const {xmin,xmax,ymin,ymax}=cfg;
+  const pw=w-pad.l-pad.r, ph=h-pad.t-pad.b;
+  const X=x=>pad.l+(x-xmin)/(xmax-xmin)*pw;
+  const Y=y=>pad.t+(ymax-y)/(ymax-ymin)*ph;
+  if (cfg.trend){
+    const N=Math.max(120,Math.floor(pw));
+    for (let i=0;i<N;i++){
+      const x0=xmin+(xmax-xmin)*i/N, x1=xmin+(xmax-xmin)*(i+1)/N;
+      const t=cfg.trend((x0+x1)/2);
+      if (t==='inc') ctx.fillStyle='rgba(61,220,151,.10)'; else if (t==='dec') ctx.fillStyle='rgba(255,92,122,.10)'; else continue;
+      ctx.fillRect(X(x0),pad.t,X(x1)-X(x0)+0.7,ph);
+    }
+  }
+  if (cfg.periods){
+    const T=cfg.periods.T;
+    for (let k=Math.floor(xmin/T-1e-9); k*T<=xmax+1e-9; k++){
+      const a=Math.max(xmin,k*T), b=Math.min(xmax,(k+1)*T); if (b<=a) continue;
+      ctx.fillStyle=k===0?'rgba(199,125,255,.17)':(k%2?'rgba(199,125,255,.04)':'rgba(199,125,255,.09)');
+      ctx.fillRect(X(a),pad.t,X(b)-X(a),ph);
+      if (k*T>=xmin-1e-9) seg(ctx,X(k*T),pad.t,X(k*T),pad.t+ph,'rgba(199,125,255,.9)',1.7,[7,5]);
+      const lbl=k===0?'T = '+cfg.periods.label:(k>0?'+':'−')+(Math.abs(k)===1?'':Math.abs(k))+'T';
+      if (X(b)-X(a)>34) txt(ctx,lbl,(X(a)+X(b))/2,pad.t+10,k===0?'#e9d5ff':'rgba(227,200,255,.6)','800 12px system-ui','center');
+    }
+  }
+  if (cfg.band){
+    const [b0,b1]=cfg.band;
+    ctx.fillStyle='rgba(199,125,255,.13)'; ctx.fillRect(X(b0),pad.t,X(b1)-X(b0),ph);
+    seg(ctx,X(b0),pad.t,X(b0),pad.t+ph,'rgba(199,125,255,.7)',1.5);
+    seg(ctx,X(b1),pad.t,X(b1),pad.t+ph,'rgba(199,125,255,.7)',1.5);
+    seg(ctx,X(b0),pad.t+9,X(b1),pad.t+9,'rgba(199,125,255,.9)',1.5);
+    txt(ctx,'T = '+cfg.bandLbl,(X(b0)+X(b1))/2,pad.t+20,'#e3c8ff','800 13px system-ui','center');
+  }
+  const step=niceStep((ymax-ymin)/6);
+  for (let y=Math.ceil(ymin/step)*step; y<=ymax+1e-9; y+=step){
+    seg(ctx,pad.l,Y(y),pad.l+pw,Y(y),Math.abs(y)<1e-9?'#6c74a8':'rgba(255,255,255,.07)',Math.abs(y)<1e-9?1.6:1);
+    txt(ctx,nice(y),pad.l-6,Y(y),'#9aa0c8','500 11px system-ui','right');
+  }
+  const k0=Math.ceil(xmin/(PI/2)-1e-9), k1=Math.floor(xmax/(PI/2)+1e-9);
+  const every = (k1-k0)>10 ? 2 : 1;
+  for (let k=k0;k<=k1;k++){
+    const x=k*PI/2;
+    seg(ctx,X(x),pad.t,X(x),pad.t+ph,k===0?'#6c74a8':'rgba(255,255,255,.07)',k===0?1.6:1);
+    if (k%every===0) txt(ctx,cfg.xDeg?String(Math.round(x*180/PI)).replace('-','−')+'°':piStr(x),X(x),h-10,'#9aa0c8','500 11px system-ui','center');
+  }
+  (cfg.asym||[]).forEach(x=>{ if(x>=xmin-1e-9&&x<=xmax+1e-9) seg(ctx,X(x),pad.t,X(x),pad.t+ph,'rgba(255,255,255,.35)',1.2,[3,5]); });
+  ctx.save(); ctx.beginPath(); ctx.rect(pad.l,pad.t,pw,ph); ctx.clip();
+  cfg.curves.forEach(cu=>{
+    const x1=cu.upto!==undefined?Math.min(cu.upto,xmax):xmax;
+    const x0=cu.from!==undefined?Math.max(cu.from,xmin):xmin;
+    if (x1<=x0) return;
+    const N=Math.ceil(pw*1.5*(x1-x0)/(xmax-xmin))+2, span=ymax-ymin, mid=(ymax+ymin)/2;
+    ctx.strokeStyle=cu.color; ctx.lineWidth=cu.width; ctx.setLineDash(cu.dash||[]); ctx.globalAlpha=cu.alpha||1; ctx.lineJoin='round';
+    ctx.beginPath(); let pen=false, py=null;
+    for (let i=0;i<=N;i++){
+      const x=x0+(x1-x0)*i/N, y=cu.f(x);
+      if (!isFinite(y)||Math.abs(y-mid)>span*4){ pen=false; py=null; continue; }
+      if (pen&&py!==null&&Math.abs(y-py)>span*0.9) pen=false;
+      if (!pen){ ctx.moveTo(X(x),Y(y)); pen=true; } else ctx.lineTo(X(x),Y(y));
+      py=y;
+    }
+    ctx.stroke(); ctx.globalAlpha=1; ctx.setLineDash([]);
+  });
+  ctx.restore();
+  if (cfg.echo&&isFinite(cfg.echo.y)&&cfg.echo.y>=ymin&&cfg.echo.y<=ymax){
+    const e=cfg.echo;
+    seg(ctx,pad.l,Y(e.y),pad.l+pw,Y(e.y),'rgba(255,255,255,.3)',1.2,[2,5]);
+    e.xs.forEach(x=>{ if (x<xmin||x>xmax) return; seg(ctx,X(x),pad.t,X(x),pad.t+ph,'rgba(255,255,255,.12)',1,[2,4]); ctx.beginPath(); ctx.arc(X(x),Y(e.y),6.5,0,TAU); ctx.strokeStyle=e.color; ctx.lineWidth=2.4; ctx.stroke(); });
+  }
+  if (cfg.hline!==undefined&&cfg.hline!==null&&cfg.hline>=ymin&&cfg.hline<=ymax){
+    seg(ctx,pad.l,Y(cfg.hline),pad.l+pw,Y(cfg.hline),'#ffd93d',2,[8,5]);
+    txt(ctx,'y = '+numShort(cfg.hline),pad.l+pw-4,Y(cfg.hline)-10,'#ffd93d','700 12px system-ui','right');
+  }
+  if (cfg.vline!==undefined) seg(ctx,X(cfg.vline),pad.t,X(cfg.vline),pad.t+ph,'#ffd93d',2.5);
+  (cfg.points||[]).forEach((p,i)=>{
+    if (!isFinite(p.y)||p.y<ymin||p.y>ymax||p.x<xmin-1e-9||p.x>xmax+1e-9) return;
+    const px=X(p.x), py=Y(p.y);
+    if (p.type==='max'||p.type==='min'){
+      const d=p.type==='max'?-1:1;
+      ctx.beginPath(); ctx.moveTo(px,py+d*10); ctx.lineTo(px-6,py-d*1); ctx.lineTo(px+6,py-d*1); ctx.closePath();
+      ctx.fillStyle=p.type==='max'?'#ffd93d':'#4db8ff'; ctx.fill(); ctx.strokeStyle='#11142c'; ctx.lineWidth=1.5; ctx.stroke();
+    } else if (p.type==='hit'){
+      ctx.beginPath(); ctx.arc(px,py,6.5,0,TAU); ctx.strokeStyle='#ffd93d'; ctx.lineWidth=2.5; ctx.stroke();
+    } else if (p.type==='sol'){
+      const y0=Y(Math.max(ymin,Math.min(ymax,0)));
+      seg(ctx,px,py,px,y0,'rgba(255,217,61,.6)',1.3,[3,3]);
+      dot(ctx,px,py,7,'#ffd93d','#11142c');
+      if (p.label) txt(ctx,p.label,px,py-(i%2?16:31),'#ffd93d','800 13px system-ui','center');
+    } else dot(ctx,px,py,5,'#ffffff','#11142c');
+  });
+  txt(ctx,'ATAL',pad.l+pw-6,pad.t+10,'rgba(255,217,61,.35)','900 12px system-ui','right');
+  if (cfg.marker){
+    const m=cfg.marker;
+    seg(ctx,X(m.x),pad.t,X(m.x),pad.t+ph,'rgba(255,217,61,.6)',1.3,[4,4]);
+    if (isFinite(m.y)){
+      const yy=Math.max(ymin,Math.min(ymax,m.y));
+      seg(ctx,pad.l,Y(yy),X(m.x),Y(yy),'rgba(255,255,255,.35)',1.2,[3,4]);
+      if (m.y>=ymin&&m.y<=ymax) dot(ctx,X(m.x),Y(m.y),6.5,m.color,'#fff');
+    } else txt(ctx,'tanımsız',X(m.x)+6,pad.t+14,'#ffd93d','700 12px system-ui');
+  }
+}
+
+/* ============ SEKME 1: TEMEL ============ */
+const S={deg:0,playing:false,speed:30,show:{sin:true,cos:true,tan:true,cot:true},shade:false,stopSpecial:false,pauseUntil:0,_last:null,range:2,per:true,echo:false,ghost:true,snap:true,degAx:false,vmin:0,vmax:0,only:-1};
+const graphsEl=$('graphs');
+FNS.forEach(fn=>{
+  graphsEl.insertAdjacentHTML('beforeend',`<div class="gcard" id="gc-${fn}">
+    <div class="ghead"><span class="gname" style="color:${COL[fn]}">${fn} θ =</span><span class="gval" id="v-${fn}">0</span>
+    <span class="gex" id="e-${fn}"></span><span class="badge" id="t-${fn}"></span></div>
+    <canvas id="g-${fn}"></canvas></div>`);
+});
+const cvCircle=makeCv('cv-circle',1,460);
+const cvG={}; FNS.forEach(fn=>cvG[fn]=makeCv('g-'+fn,0.52,340));
+
+const QUAD_TREND={sin:['inc','dec','dec','inc'],cos:['dec','dec','inc','inc'],tan:['inc','inc','inc','inc'],cot:['dec','dec','dec','dec']};
+const QUAD_SIGN={sin:[1,1,-1,-1],cos:[1,-1,-1,1],tan:[1,-1,1,-1],cot:[1,-1,1,-1]};
+(function buildTable(){
+  let h='<tr><th></th>'+['I<br><small>0°–90°</small>','II<br><small>90°–180°</small>','III<br><small>180°–270°</small>','IV<br><small>270°–360°</small>'].map((t,i)=>`<th data-q="${i+1}">${t}</th>`).join('')+'</tr>';
+  FNS.forEach(fn=>{
+    h+=`<tr><th style="color:${COL[fn]}">${fn}</th>`+[0,1,2,3].map(i=>{
+      const sg=QUAD_SIGN[fn][i]>0?'+':'−', tr=QUAD_TREND[fn][i]==='inc'?'<span style="color:#3ddc97">↗</span>':'<span style="color:#ff7d95">↘</span>';
+      return `<td data-q="${i+1}"><b>${sg}</b> ${tr}</td>`;}).join('')+'</tr>';
+  });
+  $('qtable').innerHTML=h;
+})();
+
+const BRANGES=[[0,TAU,'0° → 360°  (0 → 2π)'],[-TAU,TAU,'−360° → 360°'],[-TAU,2*TAU,'−360° → 720°'],[-2*TAU,2*TAU,'−720° → 720°'],[-3*TAU,3*TAU,'−1080° → 1080°'],[null,null,'∞ Takip: grafik P ile kayar']];
+BRANGES.forEach((r,i)=>$('selRange').insertAdjacentHTML('beforeend',`<option value="${i}">${r[2]}</option>`));
+$('selRange').value=String(S.range);
+function bRange(th){ const r=BRANGES[S.range]; return r[0]===null?[th-2*PI,th+2*PI]:[r[0],r[1]]; }
+function degLimits(){ const r=BRANGES[S.range]; return r[0]===null?[-3600,3600]:[r[0]*180/PI,r[1]*180/PI]; }
+function clampDeg(d){ const [a,b]=degLimits(); return Math.max(a,Math.min(b,d)); }
+function syncAngleSlider(){ const [a,b]=degLimits(), r=$('rAngle'); r.min=a; r.max=b; r.value=S.deg; }
+function baseCfg(fn,th){
+  const isSC=fn==='sin'||fn==='cos', [xmin,xmax]=bRange(th), T=isSC?TAU:PI;
+  const asym=[];
+  if (!isSC){ const off=fn==='tan'?PI/2:0; for (let k=Math.ceil((xmin-off)/PI-1e-9); off+k*PI<=xmax+1e-9; k++) asym.push(off+k*PI); }
+  const curves=[];
+  if (S.ghost) curves.push({f:x=>trig(fn,x),color:COL[fn],width:1.6,alpha:.32});
+  curves.push({f:x=>trig(fn,x),color:COL[fn],width:3.4,from:S.vmin,upto:S.vmax});
+  const xs=[]; for (let k=Math.ceil((xmin-th)/T-1e-9); th+k*T<=xmax+1e-9; k++) if (k!==0) xs.push(th+k*T);
+  return {xmin,xmax,ymin:isSC?-1.5:-4,ymax:isSC?1.5:4,
+    trend:S.shade?(x=>trend(fn,x)):null, asym, curves, xDeg:S.degAx,
+    periods:S.per?{T,label:isSC?'2π (360°)':'π (180°)'}:null,
+    echo:S.echo?{xs,y:trig(fn,th),color:COL[fn]}:null,
+    marker:{x:th,y:trig(fn,th),color:COL[fn]}};
+}
+function circleOverlay(th){
+  const o=cvCircle, ctx=o.ctx, w=o.w, h=o.h; if (!w) return;
+  const cx=w/2, cy=h/2, R=Math.min(w,h)/5.4, c=Math.cos(th), s=Math.sin(th);
+  if (Math.abs(th)>1e-6){
+    const n=Math.max(24,Math.ceil(Math.abs(th)/0.04)), col=th>0?'#ffd93d':'#ffb347', rr=t=>R*(0.24+0.075*Math.abs(t)/TAU);
+    ctx.beginPath();
+    for (let i=0;i<=n;i++){ const t=th*i/n, r=rr(t); const x=cx+r*Math.cos(t), y=cy-r*Math.sin(t); i?ctx.lineTo(x,y):ctx.moveTo(x,y); }
+    ctx.strokeStyle=col; ctx.lineWidth=2.6; ctx.stroke();
+    const rE=rr(th), ex=cx+rE*Math.cos(th), ey=cy-rE*Math.sin(th), sg=th>0?1:-1, tx=-Math.sin(th)*sg, ty=-Math.cos(th)*sg;
+    ctx.beginPath(); ctx.moveTo(ex+tx*10,ey+ty*10); ctx.lineTo(ex-ty*5,ey+tx*5); ctx.lineTo(ex+ty*5,ey-tx*5); ctx.closePath(); ctx.fillStyle=col; ctx.fill();
+    txt(ctx,'θ',cx+(rE+14)*Math.cos(th-0.25*sg),cy-(rE+14)*Math.sin(th-0.25*sg),col,'800 15px system-ui','center');
+  }
+  const turns=Math.floor(S.deg/360), esas=normDeg(S.deg);
+  txt(ctx,`θ = ${degStr(S.deg)}`,10,16,'#ffd93d','800 15px system-ui');
+  if (turns!==0) txt(ctx,`= ${degStr(esas)} ${turns>0?'+':'−'} ${Math.abs(turns)===1?'':Math.abs(turns)+'·'}360°`,10,36,'#e8eaff','700 13px system-ui');
+  if (S.per&&(S.show.tan||S.show.cot)){
+    const qx=cx-c*R, qy=cy+s*R;
+    ctx.beginPath(); ctx.arc(qx,qy,6,0,TAU); ctx.strokeStyle='#c77dff'; ctx.lineWidth=2.4; ctx.stroke();
+    txt(ctx,'θ + 180°',qx+(c>0?-10:10),qy+(s>0?14:-14),'#c77dff','700 12px system-ui',c>0?'right':'left');
+  }
+  const px=cx+c*R, py=cy-s*R;
+  ctx.beginPath(); ctx.arc(px,py,13,0,TAU); ctx.strokeStyle='rgba(255,217,61,.55)'; ctx.setLineDash([3,3]); ctx.lineWidth=1.5; ctx.stroke(); ctx.setLineDash([]);
+}
+function perInfoHTML(th){
+  const d=S.deg, parts=[], A=x=>x<0?'('+degStr(x)+')':degStr(x);
+  if (S.show.sin||S.show.cos) parts.push(`<div class="idrow">🔁 <b style="color:var(--sin)">sin</b> ve <b style="color:var(--cos)">cos</b>: P bir tam tur (360° = 2π) dönünce <b>aynı noktaya</b> gelir.<br>sin(${degStr(d)} + 360°) = ${num(Math.sin(th+TAU),4)} = sin ${A(d)} &nbsp;·&nbsp; cos(${degStr(d)} + 360°) = ${num(Math.cos(th+TAU),4)} = cos ${A(d)}<br>→ periyot <b>T = 2π</b></div>`);
+  if (S.show.tan||S.show.cot) parts.push(`<div class="idrow">🔁 <b style="color:var(--tan)">tan</b> ve <b style="color:var(--cot)">cot</b>: θ ile θ + 180° noktaları (mor halka) çemberde karşılıklıdır ve <b>aynı doğru</b> üzerindedir; bu doğru tanjant/kotanjant eksenini aynı yerde keser.<br>tan(${degStr(d)} + 180°) = ${num(trig('tan',th+PI),4)} = tan ${A(d)}<br>→ periyot <b>T = π</b></div>`);
+  parts.push('<div class="idrow">📌 Genel kural: <b>f(θ + k·T) = f(θ)</b>, k ∈ ℤ. Grafik, bir periyotluk parçanın (koyu mor bant) sağa ve sola <b>sonsuza kadar</b> kopyalanmasıyla oluşur. Aralığı genişlet ya da “∞ Takip” modunu seç.</div>');
+  return parts.join('');
+}
+function renderBase(){
+  const th=S.deg*PI/180;
+  S.vmin=Math.min(S.vmin,th); S.vmax=Math.max(S.vmax,th);
+  drawCircle(cvCircle,th,S.show,'θ',{noArc:true});
+  circleOverlay(th);
+  FNS.forEach(fn=>{ if(S.show[fn]) drawPlot(cvG[fn],baseCfg(fn,th)); });
+  const key=S.deg+'|'+JSON.stringify(S.show)+'|'+S.per;
+  if (key===S._last) return; S._last=key;
+  $('thDeg').textContent='θ = '+degStr(S.deg);
+  const pf=asFrac(S.deg/180,'π');
+  $('thRad').textContent=(pf?'= '+pf+' rad  ':'')+'≈ '+num(th,4)+' rad';
+  const q=quadrant(S.deg);
+  $('thQuad').textContent=q?ROMAN[q-1]+'. bölge':'Eksen üzerinde';
+  const turns=Math.floor(S.deg/360), es=normDeg(S.deg);
+  $('thEsas').textContent='Esas ölçü: '+degStr(es)+(turns!==0?`  (${degStr(S.deg)} = ${degStr(es)} ${turns>0?'+':'−'} ${Math.abs(turns)===1?'':Math.abs(turns)+'·'}360°)`:'');
+  document.querySelectorAll('#qtable [data-q]').forEach(el=>el.classList.toggle('cur',+el.dataset.q===q));
+  const ex=exactVals(S.deg);
+  FNS.forEach(fn=>{
+    const v=trig(fn,th);
+    $('v-'+fn).textContent=num(v,4);
+    $('e-'+fn).textContent=ex&&ex[fn]!=='tanımsız'?'= '+ex[fn]:'';
+    const [l,c]=trendLabel(trend(fn,th)); const b=$('t-'+fn); b.textContent=l; b.className='badge '+c;
+  });
+  $('perInfo').innerHTML=perInfoHTML(th);
+  $('rAngle').value=S.deg;
+}
+function stepBase(now,dt){
+  if (!S.playing||now<S.pauseUntil) return;
+  const prev=S.deg, nd=prev+S.speed*dt;
+  if (S.stopSpecial){
+    const sp=Math.min(Math.ceil((prev+1e-6)/30)*30,Math.ceil((prev+1e-6)/45)*45);
+    if (sp<=nd){ S.deg=sp; S.pauseUntil=now+1300; return; }
+  }
+  S.deg=nd;
+  const [a,b]=degLimits(); if (S.deg>b) S.deg=a;
+}
+function setPlay(p){ S.playing=p; $('bPlay').textContent=p?'⏸ Durdur':'▶ Oynat'; }
+$('bPlay').onclick=()=>setPlay(!S.playing);
+$('bReset').onclick=()=>{ setPlay(false); S.deg=0; S.vmin=S.vmax=0; };
+$('bClear').onclick=()=>{ S.vmin=S.vmax=S.deg*PI/180; };
+$('bMinus').onclick=()=>{ S.deg=clampDeg(Math.round((S.deg-15)/15)*15); };
+$('bPlus').onclick=()=>{ S.deg=clampDeg(Math.round((S.deg+15)/15)*15); };
+$('rAngle').oninput=e=>{ S.deg=+e.target.value; };
+$('rSpeed').oninput=e=>{ S.speed=+e.target.value; $('speedLbl').textContent=S.speed+'°/sn'; };
+$('selRange').onchange=e=>{ S.range=+e.target.value; S.deg=clampDeg(S.deg); syncAngleSlider(); S._last=null; };
+function applyShow(){ FNS.forEach(fn=>{ document.querySelector(`.fnchk[data-fn="${fn}"]`).checked=S.show[fn]; $('gc-'+fn).style.display=S.show[fn]?'':'none'; }); S._last=null; }
+document.querySelectorAll('.fnchk').forEach(ch=>ch.onchange=()=>{ S.show[ch.dataset.fn]=ch.checked; S.only=-1; applyShow(); });
+$('bOnly').onclick=()=>{ S.only=(S.only+1)%5; FNS.forEach((fn,i)=>S.show[fn]=S.only===4||S.only===i); $('bOnly').textContent=S.only===4?'Tek tek göster ⟳':'Sıradaki ⟳ ('+(FNS[S.only+1]||'hepsi')+')'; applyShow(); };
+$('cShade').onchange=e=>{ S.shade=e.target.checked; };
+$('cStop').onchange=e=>{ S.stopSpecial=e.target.checked; };
+$('cPer').onchange=e=>{ S.per=e.target.checked; S._last=null; };
+$('cEcho').onchange=e=>{ S.echo=e.target.checked; };
+$('cGhost').onchange=e=>{ S.ghost=e.target.checked; };
+$('cSnap').onchange=e=>{ S.snap=e.target.checked; };
+$('cDegAx').onchange=e=>{ S.degAx=e.target.checked; };
+(function(){
+  const el=cvCircle.el; el.style.touchAction='none'; let drag=false;
+  const pos=e=>{ const r=el.getBoundingClientRect(), x=e.clientX-r.left-cvCircle.w/2, y=-(e.clientY-r.top-cvCircle.h/2); return {a:Math.atan2(y,x)*180/PI,d:Math.hypot(x,y)}; };
+  function moveTo(base){
+    let best=base, bd=1e9; const k0=Math.round((S.deg-base)/360);
+    for (let k=k0-1;k<=k0+1;k++){ const c=base+360*k, d=Math.abs(c-S.deg); if (d<bd){ bd=d; best=c; } }
+    if (S.snap){ const sn=Math.round(best/15)*15; if (Math.abs(sn-best)<3.5) best=sn; }
+    else best=Math.round(best*2)/2;
+    S.deg=clampDeg(best);
+  }
+  el.addEventListener('pointerdown',e=>{ const R=Math.min(cvCircle.w,cvCircle.h)/5.4, g=pos(e); if (g.d>R*2) return; drag=true; setPlay(false); el.setPointerCapture(e.pointerId); el.style.cursor='grabbing'; moveTo(g.a); e.preventDefault(); });
+  el.addEventListener('pointermove',e=>{ if (drag) moveTo(pos(e).a); });
+  const up=()=>{ drag=false; el.style.cursor='grab'; };
+  el.addEventListener('pointerup',up); el.addEventListener('pointercancel',up);
+})();
+syncAngleSlider();
+
+/* ============ SEKME 2: KENDİ FONKSİYONUM ============ */
+const RANGES=[[0,TAU],[-TAU,TAU],[0,2*TAU],[-PI,PI]];
+const C={x:0,playing:false,speed:30,ast:null,canon:null,anim:null,xmin:0,xmax:TAU,yr:[-2,2],showBase:true,band:true,shade:true,_last:null,pts:true,par:false,hl:false,hy:1,hlHits:[],feat:null,rangeLbl:'0 ≤ x ≤ 2π'};
+const RANGE_LBL=['0 ≤ x ≤ 2π','−2π ≤ x ≤ 2π','0 ≤ x ≤ 4π','−π ≤ x ≤ π'];
+const cvCG=makeCv('cv-cg',0.55,500), cvCC=makeCv('cv-cc',1,320);
+
+['2+3sin2x','cos(x − π/3)','−2sin(x/2) + 1','2cos(3x + π) + 1','tan(2x)','cot(x + π/4) + 1','3sin(2x − π/2)','cos(x + π/2)','sin x + cos x'].forEach(e=>{
+  const b=document.createElement('span'); b.className='chip'; b.textContent=e;
+  b.onclick=()=>{ $('expr').value=e; applyExpr(true); }; $('chips').appendChild(b);
+});
+
+function curParams(){ return C.anim ? C.anim.p : C.canon; }
+function fCur(x){
+  const p=curParams();
+  if (p) return p.a+p.b*trig(C.canon.name,p.c*x+p.d);
+  return C.ast?ev(C.ast,x):NaN;
+}
+function fTarget(x){ const p=C.canon; return p?p.a+p.b*trig(p.name,p.c*x+p.d):ev(C.ast,x); }
+function customTrend(x){
+  const p=curParams();
+  if (p){
+    const t=trend(C.canon.name,p.c*x+p.d);
+    if (t==='und') return 'und';
+    if (Math.abs(p.b)<1e-9) return 'const';
+    if (t==='inc'||t==='dec') return ((t==='inc')===(p.b>0))?'inc':'dec';
+    return ((t==='max')===(p.b>0))?'max':'min';
+  }
+  const h=1e-4, f0=fCur(x), d=(fCur(x+h)-fCur(x-h))/(2*h);
+  if (!isFinite(d)||!isFinite(f0)) return 'und';
+  if (Math.abs(d)<1e-3){ const l=fCur(x-0.01), r=fCur(x+0.01); if(f0>=l&&f0>=r) return 'max'; if(f0<=l&&f0<=r) return 'min'; }
+  return d>0?'inc':'dec';
+}
+function computeYRange(){
+  const p=C.canon;
+  if (p){
+    const B=Math.abs(p.b);
+    if (p.name==='sin'||p.name==='cos'){ C.yr=[Math.min(p.a-B,-1)-0.8,Math.max(p.a+B,1)+0.8]; }
+    else { const k=3*Math.max(1,B); C.yr=[Math.min(-3,p.a-k),Math.max(3,p.a+k)]; }
+    return;
+  }
+  const vals=[];
+  for (let i=0;i<=600;i++){ const v=fCur(C.xmin+(C.xmax-C.xmin)*i/600); if(isFinite(v)) vals.push(v); }
+  if (!vals.length){ C.yr=[-2,2]; return; }
+  vals.sort((a,b)=>a-b);
+  let lo=Math.min(vals[Math.floor(vals.length*0.04)],0), hi=Math.max(vals[Math.floor(vals.length*0.96)],0);
+  if (hi-lo<2){ const m=(hi+lo)/2; lo=m-1; hi=m+1; }
+  const pd=(hi-lo)*0.15; C.yr=[lo-pd,hi+pd];
+}
+/* ---- sayısal yardımcılar ---- */
+function solStr(x){
+  if (!isFinite(x)) return '—';
+  const k=x/PI;
+  for (let q=1;q<=24;q++){ const p=Math.round(k*q); if (Math.abs(k*q-p)<2e-6) return fracStr(p,q,'π'); }
+  return '≈ '+num(x,3);
+}
+function snapX(x){ const k=x/PI; for (let q=1;q<=24;q++){ const p=Math.round(k*q); if (Math.abs(k*q-p)<2e-6) return p*PI/q; } return x; }
+function valStr(v){
+  const T=[[0,'0'],[0.5,'1/2'],[Math.SQRT2/2,'√2/2'],[Math.sqrt(3)/2,'√3/2'],[1,'1'],[Math.sqrt(3),'√3'],[Math.sqrt(3)/3,'√3/3'],[Math.SQRT2,'√2']];
+  for (const [a,t] of T){ if (Math.abs(v-a)<1e-9) return t; if (a&&Math.abs(v+a)<1e-9) return '−'+t; }
+  return nice(v);
+}
+function uniq(arr,eps){ arr.sort((p,q)=>p-q); return arr.filter((x,i)=>i===0||Math.abs(x-arr[i-1])>eps); }
+function findRoots(F,a,b,N){
+  N=N||3000; const xs=[],vs=[],res=[];
+  for (let i=0;i<=N;i++){ const x=a+(b-a)*i/N; xs.push(x); vs.push(F(x)); }
+  for (let i=0;i<N;i++){
+    const v0=vs[i], v1=vs[i+1];
+    if (!isFinite(v0)||!isFinite(v1)) continue;
+    if (v0===0){ res.push(xs[i]); continue; }
+    if (v0*v1<0){
+      let lo=xs[i], hi=xs[i+1], flo=v0;
+      for (let k=0;k<64;k++){ const m=(lo+hi)/2, fm=F(m); if (!isFinite(fm)) break; if (flo*fm<=0) hi=m; else { lo=m; flo=fm; } }
+      const r=(lo+hi)/2, fr=F(r);
+      if (isFinite(fr)&&Math.abs(fr)<1e-6) res.push(r);
+    }
+  }
+  if (vs[N]===0) res.push(b);
+  for (let i=1;i<N;i++){
+    const a0=Math.abs(vs[i-1]), a1=Math.abs(vs[i]), a2=Math.abs(vs[i+1]);
+    if (!(isFinite(a0)&&isFinite(a1)&&isFinite(a2))||vs[i]===0) continue;
+    if (a1<=a0&&a1<=a2&&a1<1e-2&&Math.sign(vs[i-1])===Math.sign(vs[i+1])){
+      let lo=xs[i-1], hi=xs[i+1];
+      for (let k=0;k<90;k++){ const m1=lo+(hi-lo)/3, m2=hi-(hi-lo)/3; if (Math.abs(F(m1))<Math.abs(F(m2))) hi=m2; else lo=m1; }
+      const r=(lo+hi)/2; if (Math.abs(F(r))<1e-9) res.push(r);
+    }
+  }
+  return uniq(res,1e-6);
+}
+function findExtrema(f,a,b,N){
+  N=N||2400; const maxs=[],mins=[],h=(b-a)/N;
+  for (let i=1;i<N;i++){
+    const x=a+i*h, v0=f(x-h), v1=f(x), v2=f(x+h);
+    if (!isFinite(v0)||!isFinite(v1)||!isFinite(v2)) continue;
+    const isMax=v1>=v0&&v1>=v2&&(v1>v0||v1>v2), isMin=v1<=v0&&v1<=v2&&(v1<v0||v1<v2);
+    if (!isMax&&!isMin) continue;
+    let lo=x-h, hi=x+h; const sg=isMax?1:-1;
+    for (let k=0;k<70;k++){ const m1=lo+(hi-lo)/3, m2=hi-(hi-lo)/3; if (sg*f(m1)<sg*f(m2)) lo=m1; else hi=m2; }
+    const xr=(lo+hi)/2, vr=f(xr), d=1e-4, l=f(xr-d), r=f(xr+d);
+    if (!isFinite(vr)||!isFinite(l)||!isFinite(r)) continue;
+    if (Math.abs(l-vr)>1e-3*(1+Math.abs(vr))||Math.abs(r-vr)>1e-3*(1+Math.abs(vr))) continue;
+    (isMax?maxs:mins).push(xr);
+  }
+  return {maxs:uniq(maxs,1e-5),mins:uniq(mins,1e-5)};
+}
+function parity(f){
+  let e=true,o=true,n=0;
+  for (const x of [0.31,0.77,1.13,1.9,2.63,3.37,4.1]){
+    const p=f(x), q=f(-x); if (!isFinite(p)||!isFinite(q)) continue; n++;
+    if (Math.abs(p-q)>1e-9*(1+Math.abs(p))) e=false;
+    if (Math.abs(p+q)>1e-9*(1+Math.abs(p))) o=false;
+  }
+  if (!n) return 'ne'; if (e&&o) return 'ikisi'; return e?'çift':o?'tek':'ne';
+}
+function yRangeOf(fs,a,b){
+  const vals=[]; fs.forEach(f=>{ for (let i=0;i<=600;i++){ const v=f(a+(b-a)*i/600); if (isFinite(v)) vals.push(v); } });
+  if (!vals.length) return [-2,2];
+  vals.sort((p,q)=>p-q);
+  let lo=Math.min(vals[Math.floor(vals.length*0.04)],0), hi=Math.max(vals[Math.floor(vals.length*0.96)],0);
+  if (hi-lo<2){ const m=(hi+lo)/2; lo=m-1; hi=m+1; }
+  const pd=(hi-lo)*0.15; return [lo-pd,hi+pd];
+}
+function parityText(p){
+  if (p==='çift') return '<b>Çift</b> — f(−x) = f(x), y eksenine göre simetrik';
+  if (p==='tek') return '<b>Tek</b> — f(−x) = −f(x), orijine göre simetrik';
+  if (p==='ikisi') return 'Hem tek hem çift (sıfır fonksiyonu)';
+  return '<b>Ne tek ne çift</b>';
+}
+function listX(arr){ return arr&&arr.length ? arr.slice(0,6).map(solStr).join(', ')+(arr.length>6?', …':'') : 'yok'; }
+function ptsList(arr,f){ return arr&&arr.length ? arr.slice(0,4).map(x=>`(${solStr(x)}, ${nice(f(x))})`).join(', ')+(arr.length>4?', …':'') : 'yok'; }
+function mxStr(m){
+  if (Math.abs(m-1)<1e-12) return 'x';
+  const fr=asFrac(m,'',12);
+  if (fr&&fr.includes('/')){ const [p,q]=fr.split('/'); return (p==='1'?'':p)+'x/'+q; }
+  return (fr||numShort(m))+'x';
+}
+function argStr(m,r){ let t=mxStr(m); if (Math.abs(r)>1e-12) t+=(r>0?' + ':' − ')+piStr(Math.abs(r)); return t; }
+function famStr(al,be){
+  be=Math.abs(be); al=snapX(((al%be)+be)%be); if (Math.abs(al-be)<1e-9) al=0;
+  const bs=piStr(be), kt=bs==='π'?'kπ':bs==='2π'?'2kπ':'k·'+bs;
+  return Math.abs(al)<1e-9?`x = ${kt}`:`x = ${solStr(al)} + ${kt}`;
+}
+function asymList(p,a,b){
+  const out=[]; if (!p||p.name==='sin'||p.name==='cos') return out;
+  const off=p.name==='tan'?PI/2:0, u0=p.c*a+p.d, u1=p.c*b+p.d;
+  for (let k=Math.ceil((u0-off)/PI-1e-9);k<=Math.floor((u1-off)/PI+1e-9);k++) out.push((off+k*PI-p.d)/p.c);
+  return out;
+}
+function computeFeatures(){
+  C.feat=null; if (!C.ast) return;
+  const f=fTarget, ex=findExtrema(f,C.xmin,C.xmax);
+  C.feat={zeros:uniq(findRoots(f,C.xmin,C.xmax).map(snapX),1e-6),maxs:ex.maxs.map(snapX),mins:ex.mins.map(snapX),par:parity(f)};
+}
+function analysisHTML(){
+  const p=C.canon, F=C.feat, f=fTarget, rows=[];
+  let pre='';
+  if (!p) pre='<div class="hint" style="font-size:14px;margin:0 0 8px">Bu fonksiyon <b>k·f(mx + r) + s</b> biçiminde değil. Periyot ve öteleme çözümlemesi bu biçim için yapılır; aşağıdaki özellikler grafikten sayısal olarak bulundu.</div>';
+  const isSC=!!p&&(p.name==='sin'||p.name==='cos');
+  if (p){
+    const B=Math.abs(p.b), P=isSC?TAU:PI, T=P/p.c, sh=-p.d/p.c;
+    rows.push(['Biçim',`k = ${nice(p.b)}, m = ${nice(p.c)}, r = ${piStr(p.d)}, s = ${nice(p.a)}`]);
+    rows.push(['Referans fonksiyon',`y = ${p.name} x <span style="color:var(--muted)">(periyot ${isSC?'2π':'π'})</span>`]);
+    let dom='ℝ';
+    if (!isSC){ const al=((p.name==='tan'?PI/2:0)-p.d)/p.c; dom=`ℝ − { ${famStr(al,PI/p.c).replace('x = ','')} } &nbsp;(k ∈ ℤ)`; }
+    rows.push(['Tanım kümesi',dom]);
+    rows.push(['Periyot',`${isSC?'2π':'π'} / |m| = <b>${piStr(T)}</b>`]);
+    rows.push([isSC?'Genlik':'Düşey uzama',`|k| = <b>${nice(B)}</b>`]);
+    rows.push(['Yatay öteleme',Math.abs(sh)<1e-9?'yok':`<b>${piStr(Math.abs(sh))}</b> ${sh>0?'sağa':'sola'} <span style="color:var(--muted)">(−r/m)</span>`]);
+    rows.push(['Düşey öteleme',Math.abs(p.a)<1e-9?'yok':`<b>${nice(Math.abs(p.a))}</b> birim ${p.a>0?'yukarı':'aşağı'}`]);
+    if (p.b<0) rows.push(['Yansıma','x eksenine göre (k &lt; 0)']);
+    rows.push(['Görüntü kümesi',isSC?`<b>[${nice(p.a-B)}, ${nice(p.a+B)}]</b>`:'<b>ℝ</b>']);
+  }
+  if (F){
+    rows.push(['Tek / çift',parityText(F.par)]);
+    rows.push(['Sıfırlar *',listX(F.zeros)]);
+    if (p&&!isSC) rows.push(['En büyük / en küçük','yok (görüntü kümesi ℝ)']);
+    else { rows.push(['En büyük değer noktaları *',ptsList(F.maxs,f)]); rows.push(['En küçük değer noktaları *',ptsList(F.mins,f)]); }
+  }
+  if (p){
+    let one='Periyodik olduğundan ℝ\'de <b>bire bir değildir</b>';
+    if (isSC&&F){ const e=uniq([...F.maxs,...F.mins],1e-6); if (e.length>=2) one+=`; örneğin [${solStr(e[0])}, ${solStr(e[1])}] aralığına kısıtlanırsa bire birdir`; }
+    else if (!isSC){ const as=asymList(p,C.xmin,C.xmax); if (as.length) one+=`; örneğin (${solStr(as[0])}, ${solStr(as[0]+PI/p.c)}) aralığında bire birdir`; }
+    rows.push(['Bire birlik',one+'.']);
+    const B=Math.abs(p.b);
+    rows.push(['Örtenlik',isSC?`f: ℝ → ℝ örten değil; f: ℝ → [${nice(p.a-B)}, ${nice(p.a+B)}] örten.`:'Tanım kümesinden ℝ\'ye örten.']);
+  } else rows.push(['Bire birlik / örtenlik','“Yatay doğru testi” ile incele.']);
+  let h=pre+'<div class="an">'+rows.map(r=>`<div>${r[0]}</div><div>${r[1]}</div>`).join('')+'</div>';
+  h+=`<div class="hint">* Gösterilen aralıkta (${C.rangeLbl}).</div>`;
+  if (p&&p.note) h+=`<div class="hint">ℹ️ ${p.note}</div>`;
+  return h;
+}
+let syncing=false;
+function applyExpr(fromUser){
+  const src=$('expr').value;
+  try{
+    const ast=parse(src);
+    C.ast=ast; C.canon=detect(ast); C.anim=null; $('exprErr').textContent='';
+    $('cAnim').disabled=!C.canon;
+  }catch(e){ $('exprErr').textContent='⚠️ '+e.message; return; }
+  computeYRange(); computeFeatures(); updateHL();
+  $('analysis').innerHTML=analysisHTML();
+  if (C.canon&&fromUser){
+    syncing=true;
+    const p=C.canon; $('selFn').value=p.name;
+    $('sa').value=p.a; $('sb').value=p.b; $('sc').value=p.c; $('sd').value=Math.round(p.d/(PI/12));
+    updSliderLbl(); syncing=false;
+  }
+  const p=C.canon;
+  $('circleNote').innerHTML=p?`Çemberde dönen açı <b>u = ${argStr(p.c,p.d)}</b>.`+(Math.abs(p.c-1)>1e-9?` x bir tur (2π) ilerlerken u, <b>${nice(p.c)}</b> tur atar; bu yüzden periyot ${nice(p.c)} kat ${p.c>1?'kısalır':'uzar'}.`:''):'';
+  setCaption(p?`f(x) = ${buildExpr(p.name,p.a,p.b,p.c,p.d)} çizildi. 🎬 ile dönüşümü adım adım izle.`:'Grafik çizildi.');
+  C._last=null;
+}
+function updSliderLbl(){
+  $('va').textContent=numShort(+$('sa').value); $('vb').textContent=numShort(+$('sb').value);
+  $('vc').textContent=asFrac(+$('sc').value,'',4)||numShort(+$('sc').value); $('vd').textContent=piStr(+$('sd').value*PI/12);
+}
+function fromSliders(){
+  if (syncing) return;
+  updSliderLbl();
+  let b=+$('sb').value; if (b===0) b=0.5;
+  $('expr').value=buildExpr($('selFn').value,+$('sa').value,b,+$('sc').value,+$('sd').value*PI/12);
+  applyExpr(false);
+}
+['sa','sb','sc','sd'].forEach(id=>$(id).oninput=fromSliders);
+$('selFn').onchange=fromSliders;
+$('btnDraw').onclick=()=>applyExpr(true);
+$('expr').addEventListener('keydown',e=>{ if(e.key==='Enter') applyExpr(true); });
+
+function setCaption(h){ $('caption').innerHTML=h; }
+function startAnim(){
+  const t=C.canon; if(!t) return;
+  const isSC=t.name==='sin'||t.name==='cos', base=isSC?TAU:PI;
+  const st=[]; let p={a:0,b:1,c:1,d:0};
+  st.push({from:{...p},to:{...p},dur:600,hold:1300,cap:`▶ Başlangıç: referans fonksiyon <b>y = ${t.name} x</b> &nbsp;(periyot ${piStr(base)})`});
+  if (Math.abs(t.c-1)>1e-9){ const q={...p,c:t.c};
+    st.push({from:{...p},to:q,dur:2300,hold:1400,cap:`<b>1) m = ${nice(t.c)}:</b> x yerine <b>${mxStr(t.c)}</b> yazınca grafik yatayda ${t.c>1?'<b>sıkışır</b>':'<b>genişler</b>'}. Periyot ${piStr(base)} → <b>${piStr(base/t.c)}</b> &nbsp;(T = ${isSC?'2π':'π'}/|m|)`}); p=q; }
+  if (Math.abs(t.d)>1e-9){ const q={...p,d:t.d}, sh=-t.d/t.c;
+    st.push({from:{...p},to:q,dur:2300,hold:1400,cap:`<b>2) r = ${piStr(t.d)}:</b> grafik <b>${piStr(Math.abs(sh))} ${sh>0?'sağa':'sola'}</b> kayar (−r/m = ${piStr(sh)}). Periyot değişmez!`}); p=q; }
+  if (Math.abs(t.b-1)>1e-9){ const q={...p,b:t.b}, B=Math.abs(t.b);
+    let cap=`<b>3) k = ${nice(t.b)}:</b> `;
+    cap+=Math.abs(B-1)>1e-9?`grafik düşeyde ${B>1?'<b>'+nice(B)+' kat uzar</b>':'<b>'+nice(1/B)+' kat kısalır</b>'}`:'boy aynı kalır';
+    if (t.b<0) cap+=' ve <b>x eksenine göre yansır</b> (k &lt; 0)';
+    if (isSC) cap+=`. Değerler [−${nice(B)}, ${nice(B)}] arasında.`;
+    st.push({from:{...p},to:q,dur:2300,hold:1400,cap}); p=q; }
+  if (Math.abs(t.a)>1e-9){ const q={...p,a:t.a};
+    st.push({from:{...p},to:q,dur:2000,hold:1400,cap:`<b>4) s = ${nice(t.a)}:</b> grafik <b>${nice(Math.abs(t.a))} birim ${t.a>0?'yukarı':'aşağı'}</b> kayar.`+(isSC?` Görüntü kümesi [${nice(t.a-Math.abs(t.b))}, ${nice(t.a+Math.abs(t.b))}]`:'')}); p=q; }
+  st.push({from:{...p},to:{...p},dur:300,hold:200,cap:`✅ Sonuç: <b>f(x) = ${buildExpr(t.name,t.a,t.b,t.c,t.d)}</b> &nbsp;·&nbsp; periyot <b>${piStr(base/t.c)}</b>`});
+  C.anim={stages:st,i:0,t0:performance.now(),p:{...st[0].from}};
+  setCaption(st[0].cap); $('cAnim').disabled=true;
+}
+function stepAnim(now){
+  const A=C.anim; if(!A) return;
+  const s=A.stages[A.i], t=(now-A.t0)/s.dur;
+  if (t>=1){
+    A.p={...s.to};
+    if (now-A.t0>s.dur+s.hold){
+      A.i++; A.t0=now;
+      if (A.i>=A.stages.length){ C.anim=null; $('cAnim').disabled=false; return; }
+      setCaption(A.stages[A.i].cap);
+    }
+    return;
+  }
+  const e=t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2, L=(a,b)=>a+(b-a)*e;
+  A.p={a:L(s.from.a,s.to.a),b:L(s.from.b,s.to.b),c:L(s.from.c,s.to.c),d:L(s.from.d,s.to.d)};
+}
+$('cAnim').onclick=startAnim;
+
+function stepCustom(now,dt){
+  stepAnim(now);
+  if (!C.playing) return;
+  C.x+=C.speed*PI/180*dt;
+  if (C.x>C.xmax) C.x=C.xmin;
+  $('cX').value=C.x;
+}
+function renderCustom(){
+  const p=curParams(), x=C.x;
+  const cfg={xmin:C.xmin,xmax:C.xmax,ymin:C.yr[0],ymax:C.yr[1],curves:[],asym:[],trend:C.shade&&C.ast?customTrend:null};
+  if (C.canon&&C.showBase) cfg.curves.push({f:u=>trig(C.canon.name,u),color:'#8f96c8',width:1.6,dash:[7,5],alpha:.85});
+  if (C.anim) cfg.curves.push({f:fTarget,color:COL.f,width:1.5,alpha:.22,dash:[2,4]});
+  if (C.ast&&C.par&&!C.anim) cfg.curves.push({f:u=>fTarget(-u),color:'#ffb347',width:2.6,dash:[8,5]});
+  if (C.ast){ cfg.curves.push({f:fCur,color:COL.f,width:1.6,alpha:.35}); cfg.curves.push({f:fCur,color:COL.f,width:3.4,upto:x}); }
+  if (p){
+    const name=C.canon.name, isSC=name==='sin'||name==='cos';
+    cfg.asym=asymList({name,c:p.c,d:p.d},C.xmin,C.xmax);
+    if (C.band){
+      const T=(isSC?TAU:PI)/p.c, s0=-p.d/p.c;
+      const s1=s0+Math.ceil((C.xmin-s0)/T-1e-9)*T;
+      if (s1+T<=C.xmax+1e-6){ cfg.band=[s1,s1+T]; cfg.bandLbl=piStr(T); }
+    }
+  }
+  const pts=[];
+  if (C.pts&&C.feat&&!C.anim){
+    C.feat.zeros.forEach(z=>pts.push({x:z,y:0,type:'zero'}));
+    C.feat.maxs.forEach(z=>pts.push({x:z,y:fTarget(z),type:'max'}));
+    C.feat.mins.forEach(z=>pts.push({x:z,y:fTarget(z),type:'min'}));
+  }
+  if (C.hl&&!C.anim){ cfg.hline=C.hy; C.hlHits.forEach(z=>pts.push({x:z,y:C.hy,type:'hit'})); }
+  cfg.points=pts;
+  cfg.marker={x,y:fCur(x),color:COL.f};
+  drawPlot(cvCG,cfg);
+  if (p) drawCircle(cvCC,p.c*x+p.d,{[C.canon.name]:true},'u');
+  else drawCircle(cvCC,x,{},'x');
+  const key=x+'|'+JSON.stringify(p)+'|'+!!C.ast;
+  if (key===C._last) return; C._last=key;
+  const deg=x*180/PI, pf=asFrac(x/PI,'π');
+  let h=`<div><span class="k">x</span> = ${degStr(deg)} ${pf?'= '+pf:'≈ '+num(x,3)+' rad'}</div>`;
+  if (p){
+    const name=C.canon.name, u=p.c*x+p.d, tv=trig(name,u), upf=asFrac(u/PI,'π');
+    h+=`<div><span class="k">u = mx + r</span> = ${upf||num(u,3)} rad (${degStr(u*180/PI)})</div>`;
+    h+=`<div><span class="k">${name} u</span> = <span style="color:${COL[name]}">${num(tv,4)}</span></div>`;
+    h+=`<div><span class="k">f(x) = k·${name} u + s</span><br>= (${nice(Math.round(p.b*1000)/1000)})·(${num(tv,4)}) + ${nice(Math.round(p.a*1000)/1000)}</div>`;
+  }
+  const fv=fCur(x);
+  h+=`<div style="font-size:24px;font-weight:800;color:var(--f)">f(x) = ${num(fv,4)}</div>`;
+  const [l,c]=trendLabel(customTrend(x));
+  h+=`<div><span class="badge ${c}" style="margin-left:0;font-size:15px">${l}</span></div>`;
+  $('live').innerHTML=h;
+}
+function setRange(i){
+  [C.xmin,C.xmax]=RANGES[i]; C.rangeLbl=RANGE_LBL[i];
+  const r=$('cX'); r.min=C.xmin; r.max=C.xmax;
+  C.x=Math.max(C.xmin,Math.min(C.xmax,C.x)); r.value=C.x;
+  if (!C.canon) computeYRange();
+  computeFeatures(); updateHL();
+  if (C.ast) $('analysis').innerHTML=analysisHTML();
+  C._last=null;
+}
+function updateHL(){
+  const r=$('cHy'); const lo=Math.ceil(C.yr[0]*4)/4, hi=Math.floor(C.yr[1]*4)/4;
+  r.min=lo; r.max=hi; C.hy=Math.max(lo,Math.min(hi,C.hy)); r.value=C.hy;
+  $('cHyLbl').textContent=numShort(C.hy);
+  C.hlHits=(C.hl&&C.ast)?uniq(findRoots(x=>fTarget(x)-C.hy,C.xmin,C.xmax).map(snapX),1e-6):[];
+  updateTestInfo();
+}
+function updateTestInfo(){
+  const el=$('testInfo'), parts=[];
+  if (C.par&&C.feat){
+    const p=C.feat.par;
+    parts.push('<b>Tek/çift testi:</b> turuncu kesikli eğri f(−x). '+(p==='çift'?'f(x) ile tamamen çakışıyor → f(−x) = f(x), <b>çift fonksiyon</b> (y eksenine göre simetrik).':p==='tek'?'f(x)\'in x eksenine göre yansımasıyla çakışıyor → f(−x) = −f(x), <b>tek fonksiyon</b> (orijine göre simetrik).':p==='ikisi'?'Sıfır fonksiyonu: hem tek hem çift.':'ne f(x) ile ne de −f(x) ile çakışıyor → <b>ne tek ne çift</b>.'));
+  }
+  if (C.hl&&C.ast){
+    const n=C.hlHits.length;
+    parts.push(`<b>Yatay doğru testi:</b> y = ${numShort(C.hy)} doğrusu grafiği bu aralıkta <b>${n}</b> noktada kesiyor. `+(n>=2?'Birden çok kesişim var → fonksiyon <b>bire bir değil</b>.':n===1?'Bu aralıkta tek kesişim var.':'Kesişim yok → bu y değeri görüntü kümesinde değil; fonksiyon <b>ℝ\'ye örten değil</b>.'));
+  }
+  el.style.display=parts.length?'':'none'; el.innerHTML=parts.join('<br>');
+}
+$('cRange').onchange=e=>setRange(+e.target.value);
+$('cPlay').onclick=()=>{ C.playing=!C.playing; $('cPlay').textContent=C.playing?'⏸ Durdur':'▶ x\'i Hareket Ettir'; };
+$('cX').oninput=e=>{ C.x=+e.target.value; };
+$('cSpeed').oninput=e=>{ C.speed=+e.target.value; $('cSpeedLbl').textContent=C.speed+'°/sn'; };
+$('cBase').onchange=e=>C.showBase=e.target.checked;
+$('cBand').onchange=e=>C.band=e.target.checked;
+$('cShade2').onchange=e=>C.shade=e.target.checked;
+$('cPts').onchange=e=>C.pts=e.target.checked;
+$('cPar').onchange=e=>{ C.par=e.target.checked; if (C.par&&C.xmin>=0){ $('cRange').value='1'; setRange(1); } updateTestInfo(); };
+$('cHL').onchange=e=>{ C.hl=e.target.checked; $('hlRow').style.display=C.hl?'':'none'; updateHL(); };
+$('cHy').oninput=e=>{ C.hy=+e.target.value; updateHL(); };
+
+/* ============ SEKME 3: MİNİ OYUN ============ */
+const Q={score:0,streak:0,best:0,n:0,cur:null,answered:false};
+const cvQC=makeCv('cv-qc',1,420), cvQG=makeCv('cv-qg',0.6,320);
+const rnd=n=>Math.floor(Math.random()*n), pick=a=>a[rnd(a.length)];
+function shuffle(a){ for(let i=a.length-1;i>0;i--){ const j=rnd(i+1); [a[i],a[j]]=[a[j],a[i]]; } return a; }
+function trendSentence(fn){
+  const a=[],d=[]; QUAD_TREND[fn].forEach((t,i)=>(t==='inc'?a:d).push(ROMAN[i]));
+  if (!d.length) return `${fn} x, tanımlı olduğu her aralıkta artandır.`;
+  if (!a.length) return `${fn} x, tanımlı olduğu her aralıkta azalandır.`;
+  return `${fn} x; ${a.join(' ve ')}. bölgede artan, ${d.join(' ve ')}. bölgede azalandır.`;
+}
+function makeOpts(correct,pool){
+  const set=[correct]; for(const p of shuffle(pool.slice())){ if(set.length>=4) break; if(!set.includes(p)) set.push(p); }
+  const opts=shuffle(set); return {options:opts,correct:opts.indexOf(correct)};
+}
+const PAR_ITEMS=[
+  ['sin(2x)',''],['3cos x',''],['tan(x/2)',''],['cot(3x)',''],['−4sin x',''],['cos(2x) − 1',''],
+  ['cos x + 2','Çift fonksiyona sabit eklemek çiftliği bozmaz.'],
+  ['sin x + 1','Tek fonksiyona sabit eklenince simetri bozulur: f(−x) = −sin x + 1.'],
+  ['2sin(x + π/2)','sin(x + π/2) = cos x olduğundan bu fonksiyon aslında 2cos x.'],
+  ['cos(x − π/2)','cos(x − π/2) = sin x olduğundan tektir.'],
+  ['x·sin x','Tek · tek = çift.'],
+  ['sin x − cos x','Tek ile çiftin farkı ne tek ne çifttir.'],
+  ['sin(x − π/4)','Yatay öteleme simetriyi bozar.'],
+  ['tan x + x','Tek + tek = tek.']
+];
+function genQuestion(){
+  const type=pick(['trend','trend','sign','exact','exact','quad','period','period','range','parity','parity','eqcount','eqcount']);
+  if (type==='trend'){
+    let fn,deg; do{ fn=pick(FNS); deg=15*(1+rnd(23)); }while(deg%90===0);
+    const q=quadrant(deg), tr=QUAD_TREND[fn][q-1];
+    return {text:`θ = ${deg}° iken <span style="color:${COL[fn]}">${fn} θ</span> artan mı, azalan mı?`,options:['Artan ↗','Azalan ↘'],correct:tr==='inc'?0:1,
+      explain:`${deg}°, ${ROMAN[q-1]}. bölgededir. ${trendSentence(fn)}`,deg,fn};
+  }
+  if (type==='sign'){
+    let fn,deg; do{ fn=pick(FNS); deg=15*(1+rnd(23)); }while(deg%90===0);
+    const q=quadrant(deg), sg=QUAD_SIGN[fn][q-1];
+    const pos=FNS.filter(f=>QUAD_SIGN[f][q-1]>0);
+    return {text:`<span style="color:${COL[fn]}">${fn} ${deg}°</span> pozitif mi, negatif mi?`,options:['Pozitif (+)','Negatif (−)'],correct:sg>0?0:1,
+      explain:`${deg}°, ${ROMAN[q-1]}. bölgededir. Bu bölgede ${pos.length===4?'hepsi':pos.join(' ve ')} pozitiftir.`,deg,fn};
+  }
+  if (type==='exact'){
+    const deg=pick([0,30,45,60,90,120,135,150,180,210,225,240,270,300,315,330]), fn=pick(FNS);
+    const ans=exactVals(deg)[fn];
+    const o=makeOpts(ans,['0','1/2','√2/2','√3/2','1','−1/2','−√2/2','−√3/2','−1','√3','√3/3','−√3','−√3/3','tanımsız']);
+    let r=deg%180; if (r>90) r=180-r;
+    return {text:`<span style="color:${COL[fn]}">${fn} ${deg}°</span> kaçtır?`,...o,
+      explain:`Referans açı ${r}°. ${quadrant(deg)?ROMAN[quadrant(deg)-1]+'. bölgede işaret kuralı uygulanır.':'Açı eksen üzerindedir.'} Sonuç: ${fn} ${deg}° = ${ans}`,deg,fn};
+  }
+  if (type==='quad'){
+    const s1=pick(['inc','dec']), s2=pick(['inc','dec']);
+    const qi=[0,1,2,3].find(i=>QUAD_TREND.sin[i]===s1&&QUAD_TREND.cos[i]===s2);
+    const w=t=>t==='inc'?'artan':'azalan';
+    return {text:`sin x <b>${w(s1)}</b>, cos x <b>${w(s2)}</b> olduğu bölge hangisidir?`,options:['I. bölge','II. bölge','III. bölge','IV. bölge'],correct:qi,
+      explain:`${trendSentence('sin')} ${trendSentence('cos')} İkisinin ortak olduğu yer ${ROMAN[qi]}. bölge.`,deg:qi*90+45,fn:'sin',both:true};
+  }
+  if (type==='parity'){
+    const [ex,hint]=pick(PAR_ITEMS), ast=parse(ex), fx=x=>ev(ast,x), p=parity(fx);
+    const why=p==='çift'?'f(−x) = f(x) olduğundan çifttir.':p==='tek'?'f(−x) = −f(x) olduğundan tektir.':'f(−x) ne f(x)\'e ne de −f(x)\'e eşittir.';
+    return {text:`f(x) = ${ex} fonksiyonu tek mi, çift mi?`,options:['Tek','Çift','Ne tek ne çift'],correct:p==='tek'?0:p==='çift'?1:2,
+      explain:`${why} ${hint} Grafikte turuncu kesikli eğri f(−x)'tir.`,expr:ex,formula:'f(x) = '+ex,plotF:fx,pa:-TAU,pb:TAU,parity:true};
+  }
+  if (type==='eqcount'){
+    const fn=pick(['sin','cos']), m=pick([1,2,3]);
+    const [v,vs]=pick([[0.5,'1/2'],[-0.5,'−1/2'],[Math.sqrt(3)/2,'√3/2'],[-Math.SQRT2/2,'−√2/2'],[1,'1'],[-1,'−1'],[0,'0'],[1.5,'3/2']]);
+    const eq=`${m===1?fn+' x':fn+'('+m+'x)'} = ${vs}`;
+    const sols=uniq(findRoots(x=>trig(fn,m*x)-v,-1e-9,TAU+1e-9).map(snapX),1e-6).filter(x=>x>-1e-7&&x<TAU-1e-7);
+    const n=sols.length, c0=Math.abs(v)>1?0:Math.abs(Math.abs(v)-1)<1e-12?1:2;
+    const o=makeOpts(String(n),[n+1,Math.max(0,n-1),2*m,m,n+2,0,2,4].map(String));
+    const ex=c0===0?`−1 ≤ ${fn} u ≤ 1 olduğundan ${vs} değeri hiç alınamaz → çözüm yok.`:
+      `u = ${m===1?'x':m+'x'} dersek x ∈ [0, 2π) iken u ∈ [0, ${m===1?'2π':2*m+'π'}) olur; u birim çemberde ${m} tur atar. ${fn} u = ${vs} her turda ${c0} çözüm verir → ${c0}·${m} = ${c0*m}.`;
+    return {text:`0 ≤ x &lt; 2π aralığında <b>${eq}</b> denkleminin kaç çözümü vardır?`,...o,explain:ex,
+      formula:eq,plotF:x=>trig(fn,m*x),pa:0,pb:TAU,hline:v,solPts:sols.map(x=>({x,y:v,type:'sol',label:solStr(x)})),eq,eqR:0};
+  }
+  if (type==='period'){
+    const fn=pick(FNS), c=pick([2,3,4,0.5,6]), a=pick([0,1,2,-1,-3,3]), b=pick([1,2,3,-2,-1,4]), d=pick([0,0,PI/2,PI/3,-PI/4,PI]);
+    const isSC=fn==='sin'||fn==='cos', base=isSC?TAU:PI, other=isSC?PI:TAU;
+    const ans=piStr(base/c);
+    const o=makeOpts(ans,[piStr(other/c),piStr(base*c),piStr(base),piStr(other),piStr(base/(2*c)),piStr(2*base/c)]);
+    const cs=nice(c);
+    return {text:`f(x) = ${buildExpr(fn,a,b,c,d)} fonksiyonunun esas periyodu kaçtır?`,...o,
+      explain:`${fn} için periyot ${isSC?'2π':'π'}/|m| formülüyle bulunur: ${isSC?'2π':'π'}/${cs.includes('/')?'('+cs+')':cs} = ${ans}. k, s ve yatay öteleme periyodu değiştirmez.`,
+      expr:buildExpr(fn,a,b,c,d),plot:{name:fn,a,b,c,d}};
+  }
+  const fn=pick(['sin','cos']), a=pick([0,1,2,-1,-2,3]), b=pick([2,3,-2,4,-3,1]), c=pick([1,2,3]);
+  const B=Math.abs(b), I=(l,h)=>`[${nice(l)}, ${nice(h)}]`;
+  const ans=I(a-B,a+B);
+  const o=makeOpts(ans,[I(-B,B),I(a-1,a+1),I(b-Math.abs(a),b+Math.abs(a)),I(a-2*B,a+2*B),I(a-B-1,a+B+1),I(-B-a,B-a)]);
+  return {text:`f(x) = ${buildExpr(fn,a,b,c,0)} fonksiyonunun görüntü kümesi nedir?`,...o,
+    explain:`−1 ≤ ${fn}(…) ≤ 1 olduğundan −${B} ≤ ${b}·${fn}(…) ≤ ${B}; ${nice(a)} eklenince ${ans}.`,
+    expr:buildExpr(fn,a,b,c,0),plot:{name:fn,a,b,c,d:0}};
+}
+function newQuestion(){
+  Q.cur=genQuestion(); Q.answered=false; Q.n++;
+  $('qNum').textContent='Soru '+Q.n; $('qText').innerHTML=Q.cur.text; $('qFb').innerHTML=''; $('qShow').style.display='none';
+  const box=$('qOpts'); box.innerHTML='';
+  Q.cur.options.forEach((o,i)=>{ const b=document.createElement('button'); b.className='qopt'; b.textContent=o; b.onclick=()=>answer(i,b); box.appendChild(b); });
+  const isFormula=!!(Q.cur.plot||Q.cur.plotF);
+  $('cv-qc').style.display=isFormula?'none':''; $('qformulaBox').style.display=isFormula?'':'none';
+  if (isFormula){ $('qformula').textContent=Q.cur.formula||('f(x) = '+Q.cur.expr); $('cv-qg').style.display='none'; }
+}
+function titleFor(s){ return s>=300?'🏆 Trigonometri Ustası':s>=180?'🥇 Usta':s>=80?'🥈 Kalfa':'🥉 Çırak'; }
+function answer(i,btn){
+  if (Q.answered) return; Q.answered=true;
+  const ok=i===Q.cur.correct, btns=$('qOpts').children;
+  btns[Q.cur.correct].classList.add('ok'); if (!ok) btn.classList.add('no');
+  if (ok){ Q.streak++; Q.score+=10+2*(Q.streak-1); Q.best=Math.max(Q.best,Q.streak); }
+  else Q.streak=0;
+  $('qScore').innerHTML=`<span class="pop">${Q.score}</span>`; $('qStreak').textContent=Q.streak; $('qBest').textContent=Q.best; $('qTitle').textContent=titleFor(Q.score);
+  $('qFb').innerHTML=(ok?`<b style="color:#3ddc97" class="pop">🎉 Doğru! ${Q.streak>1?'Seri: '+Q.streak+' 🔥':''}</b>`:`<b style="color:#ff7d95">❌ Olmadı.</b>`)+'<br>'+Q.cur.explain;
+  $('qShow').style.display='';
+  $('qShow').textContent=Q.cur.eq?'🔍 Denklem bölümünde çöz':(Q.cur.plot||Q.cur.plotF)?'🔍 Grafikte incele':'🔍 Çemberde göster';
+  if (Q.cur.plot||Q.cur.plotF) $('cv-qg').style.display='';
+}
+function renderQuiz(){
+  const c=Q.cur; if (!c) return;
+  if (c.plotF){
+    if (!Q.answered) return;
+    const f=c.plotF;
+    if (!c.yr){ c.yr=yRangeOf(c.parity?[f,x=>f(-x)]:[f],c.pa,c.pb); if (c.hline!==undefined) c.yr=[Math.min(c.yr[0],c.hline-0.5),Math.max(c.yr[1],c.hline+0.5)]; }
+    const curves=[{f,color:COL.f,width:3}];
+    if (c.parity) curves.push({f:x=>f(-x),color:'#ffb347',width:2.4,dash:[8,5]});
+    drawPlot(cvQG,{xmin:c.pa,xmax:c.pb,ymin:c.yr[0],ymax:c.yr[1],curves,hline:c.hline,points:c.solPts||[]});
+    return;
+  }
+  if (c.plot){
+    if (!Q.answered) return;
+    const p=c.plot, isSC=p.name==='sin'||p.name==='cos', B=Math.abs(p.b), T=(isSC?TAU:PI)/p.c, s0=-p.d/p.c;
+    const s1=s0+Math.ceil((0-s0)/T-1e-9)*T;
+    drawPlot(cvQG,{xmin:0,xmax:TAU,ymin:isSC?Math.min(p.a-B,-1)-0.8:Math.min(-3,p.a-3*B),ymax:isSC?Math.max(p.a+B,1)+0.8:Math.max(3,p.a+3*B),
+      curves:[{f:x=>p.a+p.b*trig(p.name,p.c*x+p.d),color:COL.f,width:3}],band:s1+T<=TAU+1e-6?[s1,s1+T]:null,bandLbl:piStr(T)});
+  } else {
+    const show={}; if (Q.answered){ show[c.fn]=true; if (c.both) show.cos=true; }
+    drawCircle(cvQC,c.deg*PI/180,show,'θ');
+  }
+}
+$('qNext').onclick=newQuestion;
+$('qShow').onclick=()=>{
+  const c=Q.cur;
+  if (c.eq){ $('eqIn').value=c.eq; $('eqRange').value=String(c.eqR); switchTab('eq'); solveEq(); }
+  else if (c.expr){
+    $('expr').value=c.expr; applyExpr(true);
+    if (c.parity){ $('cPar').checked=true; C.par=true; if (C.xmin>=0){ $('cRange').value='1'; setRange(1); } updateTestInfo(); }
+    switchTab('custom');
+  }
+  else { S.deg=c.deg; setPlay(false); switchTab('base'); }
+};
+
+/* ============ SEKME: DENKLEM ÇÖZ ============ */
+const EQR=[
+  {a:0,b:TAU,ia:true,ib:false,l:'0 ≤ x < 2π'},
+  {a:0,b:TAU,ia:false,ib:false,l:'0 < x < 2π'},
+  {a:0,b:TAU,ia:true,ib:true,l:'0 ≤ x ≤ 2π'},
+  {a:-PI,b:PI,ia:true,ib:true,l:'−π ≤ x ≤ π'},
+  {a:0,b:PI,ia:true,ib:true,l:'0 ≤ x ≤ π'},
+  {a:0,b:2*TAU,ia:true,ib:false,l:'0 ≤ x < 4π'}];
+EQR.forEach((r,i)=>$('eqRange').insertAdjacentHTML('beforeend',`<option value="${i}">${r.l}</option>`));
+$('eqRange').value='1';
+const E={G:null,H:null,ga:null,ha:null,sols:[],R:EQR[1],yr:[-2,2],scan:null,circ:null,identity:false,_rev:-1};
+const cvEG=makeCv('cv-eg',0.55,500), cvEC=makeCv('cv-ec',1,320);
+['sin(x − π/6) = cos x','2sin x = 1','2cos(2x) + 1 = 0','tan x = √3','√2·sin(x + π/4) = 1','sin(2x) = cos x','cot(x/2) = 1','3sin x = 4','sin x = cos(3π/2 + x)','sin x = x/2'].forEach(e=>{
+  const b=document.createElement('span'); b.className='chip'; b.textContent=e;
+  b.onclick=()=>{ $('eqIn').value=e; solveEq(); }; $('eqChips').appendChild(b);
+});
+const SUB=['₁','₂','₃'];
+function pw(u){ return u.includes(' ')?'('+u+')':u; }
+const GENERIC='Bu denklem tek bir trigonometrik fonksiyona indirgenemiyor. <b>Grafik yöntemi:</b> y = sol taraf ve y = sağ taraf grafiklerini çiz; kesişim noktalarının apsisleri çözümlerdir. “Grafikte Tara” ile kesişimleri bul, “Doğrulama” ile kontrol et.';
+function kStr(P){ return Math.abs(P-TAU)<1e-12?'2kπ':'kπ'; }
+function isConst(ast){ const v=ev(ast,0.37); return isFinite(v)&&[1.7,-2.2,4.1].every(x=>Math.abs(ev(ast,x)-v)<1e-12); }
+function setEqCap(h){ $('eqCap').innerHTML=h; }
+function solveEq(){
+  const raw=$('eqIn').value, parts=raw.split('=');
+  if (parts.length>2){ $('eqErr').textContent='⚠️ Yalnızca bir “=” işareti kullan.'; return; }
+  let ga,ha;
+  try{ ga=parse(parts[0]); ha=parts.length===2?parse(parts[1]):{k:'num',v:0}; }
+  catch(e){ $('eqErr').textContent='⚠️ '+e.message; return; }
+  $('eqErr').textContent=/\^/.test(raw)?'ℹ️ Not: Programda denklemler trigonometrik fonksiyonların birinci kuvvetleriyle sınırlıdır.':'';
+  E.ga=ga; E.ha=ha; E.G=x=>ev(ga,x); E.H=x=>ev(ha,x);
+  E.R=EQR[+$('eqRange').value];
+  const R=E.R, F=x=>E.G(x)-E.H(x);
+  let mx=0, cnt=0;
+  for (let i=0;i<=400;i++){ const v=F(R.a+(R.b-R.a)*i/400); if (isFinite(v)){ cnt++; mx=Math.max(mx,Math.abs(v)); } }
+  E.identity=cnt>0&&mx<1e-9;
+  let roots=E.identity?[]:findRoots(F,R.a-1e-9,R.b+1e-9,4000).map(snapX);
+  roots=uniq(roots,1e-6).filter(x=>{ if (Math.abs(x-R.a)<1e-7) return R.ia; if (Math.abs(x-R.b)<1e-7) return R.ib; return x>R.a&&x<R.b; });
+  E.sols=roots; E.yr=yRangeOf([E.G,E.H],R.a,R.b); E.scan=null; E._rev=-1;
+  buildStrategy();
+  $('eqVerify').innerHTML=verifyHTML();
+  setEqCap(E.identity?'İki grafik tamamen çakışıyor: bu bir <b>özdeşlik</b>, aralıktaki her x çözümdür.':`<b>${roots.length}</b> çözüm bulundu. 🔍 “Grafikte Tara” ile kesişimleri tek tek izle.`);
+}
+function solHTML(n){
+  const sl=E.sols, R=E.R;
+  let h=`<div style="font-size:14px;color:var(--muted)">Aralık: <b style="color:var(--text)">${R.l}</b></div>`;
+  if (E.identity) h+='<div style="font-size:20px;font-weight:800;color:var(--accent);margin-top:6px">Ç = aralığın tamamı</div><div class="hint">Özdeşlik: sol ve sağ taraf her x için eşit.</div>';
+  else if (!sl.length) h+='<div style="font-size:22px;font-weight:800;margin-top:6px">Ç = ∅ <span style="font-size:14px;color:var(--muted)">(bu aralıkta çözüm yok)</span></div>';
+  else h+=`<div style="font-size:22px;font-weight:800;color:var(--accent);margin-top:6px;line-height:1.5">Ç = { ${sl.map((x,i)=>i<n?solStr(x):'<span style="opacity:.3">?</span>').join(', ')} }</div><div class="hint">${sl.length} çözüm · derece karşılıkları: ${sl.map((x,i)=>i<n?degStr(Math.round(x*1800/PI)/10):'?').join(', ')}</div>`;
+  $('eqSol').innerHTML=h;
+}
+function verifyHTML(){
+  if (E.identity) return '<span class="k">Her x için sol = sağ (grafikler çakışık).</span>';
+  if (!E.sols.length) return '<span class="k">Doğrulanacak çözüm yok.</span>';
+  return E.sols.slice(0,8).map(x=>`<div><span class="k">x = ${solStr(x)}</span><br>sol = ${num(E.G(x),4)} · sağ = ${num(E.H(x),4)} ✓</div>`).join('')+(E.sols.length>8?'<div class="k">…</div>':'');
+}
+function buildStrategy(){
+  E.circ=null; const steps=[];
+  const A=detect(E.ga), B=detect(E.ha);
+  let can=null, cst=null;
+  if (E.identity) steps.push('Sol ve sağ taraf her x için eşit; bu bir <b>özdeşliktir</b>. Cebirsel olarak dönüşüm formülleriyle ya da birim çemberde simetriyle ispatlanabilir.');
+  else if (A&&isConst(E.ha)){ can=A; cst=ev(E.ha,0); }
+  else if (B&&isConst(E.ga)){ can=B; cst=ev(E.ga,0); }
+  if (can){
+    const {name,a:s0,b:k,c:m,d:r}=can, v=(cst-s0)/k, isSC=name==='sin'||name==='cos', P=isSC?TAU:PI, u=argStr(m,r);
+    if (Math.abs(s0)>1e-12||Math.abs(k-1)>1e-12) steps.push(`Sabitleri karşıya at, katsayıya böl: <b>${name}(${u}) = ${valStr(v)}</b>`);
+    steps.push(`<b>u = ${u}</b> dersek denklem <b>${name} u = ${valStr(v)}</b> olur.`);
+    if (isSC&&Math.abs(v)>1+1e-12) steps.push(`−1 ≤ ${name} u ≤ 1 olduğundan ${valStr(v)} değeri alınamaz → <b>çözüm yok</b>.`);
+    else {
+      let base;
+      if (name==='sin'){ const u1=Math.asin(Math.max(-1,Math.min(1,v))); base=[u1,PI-u1]; }
+      else if (name==='cos'){ const u1=Math.acos(Math.max(-1,Math.min(1,v))); base=[u1,-u1]; }
+      else if (name==='tan') base=[Math.atan(v)];
+      else base=[Math.abs(v)<1e-15?PI/2:Math.atan(1/v)];
+      base=uniq(base.map(t=>snapX(((t%P)+P)%P)).map(t=>Math.abs(t-P)<1e-9?0:t),1e-9);
+      E.circ={name,v,us:isSC?base:[base[0],base[0]+PI]};
+      steps.push(`Birim çemberde ${name} u = ${valStr(v)} olan açı${base.length>1?'lar':''}: ${base.map((t,i)=>`u${SUB[i]} = ${solStr(t)}`).join(', ')}`);
+      steps.push(`Genel çözüm: ${base.map(t=>`u = ${solStr(t)} + ${kStr(P)}`).join(' &nbsp;veya&nbsp; ')} &nbsp;(k ∈ ℤ)`);
+      steps.push(`u = ${u} yerine yazıp x'i yalnız bırak: ${base.map(t=>famStr((t-r)/m,P/m)).join(' &nbsp;veya&nbsp; ')}`);
+      steps.push(`${E.R.l} aralığına düşen k değerlerini seç → <b>${E.sols.length}</b> çözüm.`);
+    }
+  } else if (!E.identity&&A&&B&&Math.abs(A.b-B.b)<1e-12&&Math.abs(A.a-B.a)<1e-12){
+    const nA=A.name, nB=B.name, uA=argStr(A.c,A.d), uB=argStr(B.c,B.d), key=nA+'-'+nB;
+    let fams=null, idt='';
+    if (nA===nB){
+      if (nA==='sin') fams=[{sg:1,c:0,P:TAU},{sg:-1,c:PI,P:TAU}];
+      else if (nA==='cos') fams=[{sg:1,c:0,P:TAU},{sg:-1,c:0,P:TAU}];
+      else fams=[{sg:1,c:0,P:PI}];
+    } else if (key==='sin-cos'){ idt=`cos ${pw(uB)} = sin(π/2 − ${pw(uB)})`; fams=[{sg:-1,c:PI/2,P:TAU},{sg:1,c:PI/2,P:TAU}]; }
+    else if (key==='cos-sin'){ idt=`sin ${pw(uB)} = cos(π/2 − ${pw(uB)})`; fams=[{sg:-1,c:PI/2,P:TAU},{sg:1,c:-PI/2,P:TAU}]; }
+    else if (key==='tan-cot'||key==='cot-tan'){ idt=`${nB} ${pw(uB)} = ${nA}(π/2 − ${pw(uB)})`; fams=[{sg:-1,c:PI/2,P:PI}]; }
+    if (fams){
+      if (Math.abs(A.a)>1e-12||Math.abs(A.b-1)>1e-12) steps.push(`İki tarafta k ve s aynı → sadeleşir: <b>${nA}(${uA}) = ${nB}(${uB})</b>`);
+      if (idt) steps.push(`Tek fonksiyona indir: ${idt}`);
+      const famTxt=fams.map(fm=>`${uA} = ${fm.sg<0?'−'+pw(uB):uB}${Math.abs(fm.c)>1e-12?(fm.c>0?' + ':' − ')+piStr(Math.abs(fm.c)):''} + ${kStr(fm.P)}`).join(' &nbsp;veya&nbsp; ');
+      steps.push(`Eşitlik koşulu: ${famTxt}`);
+      const out=fams.map(fm=>{
+        const D=A.c-fm.sg*B.c, C0=fm.sg*B.d+fm.c-A.d;
+        if (Math.abs(D)<1e-12){ const rem=((C0%fm.P)+fm.P)%fm.P; return Math.min(rem,fm.P-rem)<1e-9?'her x (özdeşlik)':'bu koldan çözüm yok'; }
+        return famStr(C0/D,fm.P/D);
+      });
+      steps.push(`x'i yalnız bırak: ${out.join(' &nbsp;veya&nbsp; ')}`);
+      steps.push(`${E.R.l} aralığına düşen k değerlerini seç → <b>${E.sols.length}</b> çözüm.`);
+    } else steps.push(GENERIC);
+  } else if (!E.identity) steps.push(GENERIC);
+  $('eqStrat').innerHTML='<ol style="margin:0;padding-left:20px;line-height:1.75;font-size:15px">'+steps.map(t=>`<li>${t}</li>`).join('')+'</ol>';
+  $('eqCircCard').style.display=E.circ?'':'none';
+  $('eqSub').style.gridTemplateColumns=E.circ?'':'1fr';
+  $('eqCircNote').innerHTML=E.circ?`Sarı noktalar birim çemberde denklemi sağlayan u açılarıdır; ${E.circ.name==='tan'||E.circ.name==='cot'?'her yarım turda (π)':'her tam turda (2π)'} tekrar gelirler.`:'';
+}
+function drawEqCircle(o,c){
+  const {ctx,w,h}=o; if (!w) return;
+  ctx.clearRect(0,0,w,h);
+  const cx=w/2, cy=h/2, R=Math.min(w,h)/5.4, X=x=>cx+x*R, Y=y=>cy-y*R, col=COL[c.name], L=(Math.min(w,h)/2)/R-0.1;
+  for (let k=-3;k<=3;k++){ seg(ctx,X(k),0,X(k),h,'rgba(255,255,255,0.045)',1); seg(ctx,0,Y(k),w,Y(k),'rgba(255,255,255,0.045)',1); }
+  seg(ctx,0,cy,w,cy,'#5a628f',1.5); seg(ctx,cx,0,cx,h,'#5a628f',1.5);
+  ctx.beginPath(); ctx.arc(cx,cy,R,0,TAU); ctx.strokeStyle='#cfd3ff'; ctx.lineWidth=2; ctx.stroke();
+  const v=c.v;
+  if (c.name==='sin'&&Math.abs(v)<=L){ seg(ctx,0,Y(v),w,Y(v),col,2,[7,5]); txt(ctx,'y = '+valStr(v),6,Y(v)-10,col,'700 12px system-ui'); }
+  if (c.name==='cos'&&Math.abs(v)<=L){ seg(ctx,X(v),0,X(v),h,col,2,[7,5]); txt(ctx,'x = '+valStr(v),X(v)+6,14,col,'700 12px system-ui'); }
+  if (c.name==='tan'){ seg(ctx,X(1),0,X(1),h,'rgba(61,220,151,.45)',1.5,[5,5]); const t=Math.max(-L,Math.min(L,v)); dot(ctx,X(1),Y(t),5,col); txt(ctx,'tan = '+valStr(v),X(1)+8,Y(t),col,'700 12px system-ui'); }
+  if (c.name==='cot'){ seg(ctx,0,Y(1),w,Y(1),'rgba(255,179,71,.45)',1.5,[5,5]); const t=Math.max(-L,Math.min(L,v)); dot(ctx,X(t),Y(1),5,col); txt(ctx,'cot = '+valStr(v),X(t),Y(1)-14,col,'700 12px system-ui','center'); }
+  if (c.name==='tan'||c.name==='cot'){ const a=Math.cos(c.us[0]), b=Math.sin(c.us[0]); seg(ctx,X(-5*a),Y(-5*b),X(5*a),Y(5*b),col,1.5,[4,4]); }
+  c.us.forEach(u=>{
+    const px=Math.cos(u), py=Math.sin(u);
+    seg(ctx,cx,cy,X(px),Y(py),'#ffffff',2);
+    dot(ctx,X(px),Y(py),7,'#ffd93d','#1a1a1a');
+    txt(ctx,solStr(snapX(u)),X(px*1.42),Y(py*1.42),'#ffd93d','800 13px system-ui','center');
+  });
+  txt(ctx,`${c.name} u = ${valStr(v)}`,10,h-14,'#e8eaff','700 13px system-ui');
+}
+function renderEq(now){
+  if (!E.G) return;
+  const R=E.R; let vline, rev=E.sols.length;
+  if (E.scan){
+    const t=(now-E.scan.t0)/4500;
+    if (t>=1){ E.scan=null; setEqCap(`Tarama bitti: grafikler <b>${E.sols.length}</b> noktada kesişti → ${E.sols.length} çözüm.`); }
+    else { vline=R.a+(R.b-R.a)*t; rev=E.sols.filter(x=>x<=vline+1e-9).length; setEqCap(`🔍 x = ${degStr(Math.round(vline*180/PI))} taranıyor… bulunan kesişim: <b>${rev}</b>`); }
+  }
+  if (rev!==E._rev){ E._rev=rev; solHTML(rev); }
+  const pts=E.sols.slice(0,rev).map(x=>({x,y:E.G(x),type:'sol',label:solStr(x)}));
+  drawPlot(cvEG,{xmin:R.a,xmax:R.b,ymin:E.yr[0],ymax:E.yr[1],
+    curves:[{f:E.H,color:'#ffb347',width:3},{f:E.G,color:COL.f,width:3,dash:E.identity?[10,8]:[]}],points:pts,vline});
+  if (E.circ) drawEqCircle(cvEC,E.circ);
+}
+$('eqGo').onclick=solveEq;
+$('eqIn').addEventListener('keydown',e=>{ if (e.key==='Enter') solveEq(); });
+$('eqRange').onchange=solveEq;
+$('eqScan').onclick=()=>{ if (!E.G) solveEq(); E.scan={t0:performance.now()}; E._rev=-1; };
+
+/* ============ SEKMELER & DÖNGÜ ============ */
+let tab='base';
+function switchTab(t){
+  tab=t;
+  document.querySelectorAll('.tab[data-tab]').forEach(b=>b.classList.toggle('active',b.dataset.tab===t));
+  document.querySelectorAll('.view').forEach(v=>v.classList.toggle('active',v.id==='view-'+t));
+  S._last=null; C._last=null;
+  if (t==='quiz'&&!Q.cur) newQuestion();
+  if (t==='eq'&&!E.G) solveEq();
+}
+document.querySelectorAll('.tab[data-tab]').forEach(b=>b.onclick=()=>switchTab(b.dataset.tab));
+$('btnFull').onclick=()=>{ if(!document.fullscreenElement) document.documentElement.requestFullscreen&&document.documentElement.requestFullscreen(); else document.exitFullscreen(); };
+document.addEventListener('keydown',e=>{
+  if (tab!=='base'||['INPUT','SELECT','TEXTAREA'].includes(document.activeElement.tagName)&&document.activeElement.type!=='range'&&document.activeElement.type!=='checkbox') return;
+  const st=e.shiftKey?15:1;
+  if (e.code==='Space'){ e.preventDefault(); setPlay(!S.playing); }
+  else if (e.key==='ArrowRight'){ e.preventDefault(); S.deg=clampDeg(S.deg+st); }
+  else if (e.key==='ArrowLeft'){ e.preventDefault(); S.deg=clampDeg(S.deg-st); }
+});
+
+applyExpr(true);
+let last=performance.now();
+function loop(now){
+  const dt=Math.min(0.1,(now-last)/1000); last=now;
+  if (tab==='base'){ stepBase(now,dt); renderBase(); }
+  else if (tab==='custom'){ stepCustom(now,dt); renderCustom(); }
+  else if (tab==='eq') renderEq(now);
+  else renderQuiz();
+  requestAnimationFrame(loop);
+}
+requestAnimationFrame(loop);
+</script>
+</body>
+</html>
